@@ -208,7 +208,7 @@ textarea.campo:focus{outline:0;border-color:var(--ink)}
 </head>
 <body>
 
-<!-- primeira vez: criar @ / recuperar / ver as 12 palavras -->
+<!-- primeira vez: criar @ -->
 <main id="entrar" hidden>
   <div id="vNovo">
     <h1 class="marca">Z Chat</h1>
@@ -224,24 +224,6 @@ textarea.campo:focus{outline:0;border-color:var(--ink)}
       <p class="instTxt"></p>
       <button class="btn sec instBt" hidden>Instalar</button>
     </div>
-  </div>
-
-  <div id="vRecuperar" hidden>
-    <h1 class="marca">Recuperar</h1>
-    <p class="sub">Digite suas 12 palavras, na ordem.</p>
-    <label for="rcPalavras" class="sr">12 palavras</label>
-    <textarea id="rcPalavras" class="campo" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    <button class="btn" id="rcEntrar">Recuperar</button>
-    <div class="erro" id="rcErro" role="alert"></div>
-    <button class="btn sec" id="rcVoltar">Voltar</button>
-  </div>
-
-  <div id="vPalavras" hidden>
-    <h1 class="marca">Suas 12 palavras</h1>
-    <p class="sub">Com elas você recupera seu @, seus amigos e suas conversas em outro aparelho. Anote num lugar seguro e não mostre pra ninguém.</p>
-    <ol class="palavras" id="plLista"></ol>
-    <button class="btn sec" id="plCopiar">Copiar</button>
-    <button class="btn" id="plOk">Já anotei</button>
   </div>
 </main>
 
@@ -338,10 +320,6 @@ textarea.campo:focus{outline:0;border-color:var(--ink)}
     <input type="text" id="ajNome" maxlength="30">
     <button class="btn sec" id="ajSalvarNome">Salvar nome</button>
 
-    <h3>Suas 12 palavras</h3>
-    <p>Servem pra entrar com seu @ em outro aparelho.</p>
-    <button class="btn sec" id="ajPalavras">Mostrar</button>
-
     <div class="instalar" hidden>
       <h3>Instalar como app</h3>
       <p class="instTxt"></p>
@@ -354,7 +332,7 @@ textarea.campo:focus{outline:0;border-color:var(--ink)}
 
     <h3>Este aparelho</h3>
     <button class="btn perigo" id="ajSair">Sair deste aparelho</button>
-    <p>Pra voltar, use suas 12 palavras.</p>
+    <p>Seu @, amigos e conversas não voltam depois.</p>
   </div>
 </dialog>
 
@@ -624,7 +602,7 @@ async function salvarPerfil(){
 /* ---------- telas da primeira vez ---------- */
 function mostraEntrar(v){
   tela("entrar");
-  for (const x of ["vNovo", "vRecuperar", "vPalavras"]) $("#" + x).hidden = x !== v;
+  for (const x of ["vNovo"]) $("#" + x).hidden = x !== v;
 }
 $("#nvCriar").onclick = async () => {
   const h = limpaArroba($("#nvArroba").value), nome = $("#nvNome").value.trim().slice(0, 30);
@@ -634,39 +612,11 @@ $("#nvCriar").onclick = async () => {
   try {
     await criarConta(h, nome);
     await migrarAntiga();
-    await mostrarPalavras(true);
-  } catch (e){ erro.textContent = e.message; }
-  bt.disabled = false;
-};
-$("#nvArroba").addEventListener("input", e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ""); });
-$("#rcVoltar").onclick = () => mostraEntrar("vNovo");
-$("#rcEntrar").onclick = async () => {
-  const erro = $("#rcErro"); erro.textContent = "";
-  const bt = $("#rcEntrar"); bt.disabled = true;
-  try {
-    await abrirSemente(await dePalavras($("#rcPalavras").value));
-    if (!(await carregarConta())) throw new Error("Não achei nenhum @ com essas palavras.");
-    store.set("semente", b64u(semente));
-    $("#rcPalavras").value = "";
     iniciarApp();
   } catch (e){ erro.textContent = e.message; }
   bt.disabled = false;
 };
-let palavrasDepois = false;
-async function mostrarPalavras(primeira){
-  palavrasDepois = primeira;
-  const ws = await paraPalavras(semente);
-  const ol = $("#plLista"); ol.replaceChildren();
-  for (const w of ws){ const li = document.createElement("li"); li.textContent = w; ol.append(li); }
-  $("#plOk").textContent = primeira ? "Já anotei" : "Voltar";
-  mostraEntrar("vPalavras");
-}
-$("#plCopiar").onclick = async () => {
-  const txt = (await paraPalavras(semente)).join(" ");
-  try { await navigator.clipboard.writeText(txt); toast("Copiadas. Guarde num lugar seguro."); }
-  catch { prompt("Suas 12 palavras:", txt); }
-};
-$("#plOk").onclick = () => { $("#plLista").replaceChildren(); if (palavrasDepois) iniciarApp(); else tela("inicio"); };
+$("#nvArroba").addEventListener("input", e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ""); });
 
 // Primeira versão do Z Chat: guardava 1 conversa por link no aparelho, em outro banco.
 // Traz essa conversa (com o histórico) pra lista de chats.
@@ -1335,7 +1285,7 @@ function passosInstalar(){
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const edge = /Edg\//.test(ua), chrome = /Chrome\//.test(ua) && !edge;
-  if (ios) return "No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>. Na primeira vez que abrir pelo ícone, entre com suas 12 palavras.";
+  if (ios) return "No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.";
   if (/Android/.test(ua)) return "No Chrome, toque no menu <b>⋮</b> e depois em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).";
   if (/Macintosh/.test(ua) && !chrome && !edge && /Safari\//.test(ua)) return "No Safari, vá em <b>Arquivo → Adicionar ao Dock</b>.";
   if (edge) return "No Edge, clique no menu <b>…</b> → <b>Apps</b> → <b>Instalar este site como um app</b>.";
@@ -1378,9 +1328,8 @@ $("#ajSalvarNome").onclick = async () => {
   conta.nome = n;
   try { await salvarPerfil(); toast("Nome salvo."); } catch (e){ toast(e.message); }
 };
-$("#ajPalavras").onclick = () => { dAj.close(); mostrarPalavras(false); };
 $("#ajSair").onclick = () => {
-  if (!confirm("Sair deste aparelho? Pra entrar de novo vai precisar das suas 12 palavras.")) return;
+  if (!confirm("Sair deste aparelho? Seu @, amigos e conversas não vão dar pra recuperar.")) return;
   db.ref("dono/" + conta.h + "/uids/" + uid).remove().catch(() => {}).finally(() => {
     store.del("semente");
     auth.signOut().finally(() => location.replace(location.pathname + location.search));
