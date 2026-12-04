@@ -219,8 +219,6 @@ textarea.campo:focus{outline:0;border-color:var(--ink)}
     <input type="text" id="nvNome" maxlength="30" autocomplete="nickname">
     <button class="btn" id="nvCriar">Começar</button>
     <div class="erro" id="nvErro" role="alert"></div>
-    <div class="separa"></div>
-    <button class="btn sec" id="nvJaTenho">Já tenho minhas 12 palavras</button>
     <div class="instalar nota" hidden>
       <strong>Instalar como app</strong>
       <p class="instTxt"></p>
@@ -641,7 +639,6 @@ $("#nvCriar").onclick = async () => {
   bt.disabled = false;
 };
 $("#nvArroba").addEventListener("input", e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ""); });
-$("#nvJaTenho").onclick = () => mostraEntrar("vRecuperar");
 $("#rcVoltar").onclick = () => mostraEntrar("vNovo");
 $("#rcEntrar").onclick = async () => {
   const erro = $("#rcErro"); erro.textContent = "";
