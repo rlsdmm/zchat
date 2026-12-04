@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseio.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://zchat-64ed8f.firebaseapp.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Z Chat</title>
 <meta name="description" content="Conversa privada, criptografada de ponta a ponta, com texto e videochamada.">
@@ -48,7 +48,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 #entrar{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;
   width:100%;max-width:400px;margin:0 auto;padding:40px 24px calc(40px + env(safe-area-inset-bottom))}
 .marca{margin:0;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
-#entrarSub{margin:10px 0 28px;color:var(--muted)}
 label{display:block;font-size:13px;color:var(--muted);margin:22px 0 2px}
 input[type=text],input[type=number],select{width:100%;font:inherit;font-size:16px;padding:10px 0;border:0;border-bottom:1px solid var(--line);
   border-radius:0;background:transparent;color:var(--ink)}
@@ -165,43 +164,141 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   opacity:0;pointer-events:none;transition:opacity .15s}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
+
+/* ---------- telas novas ---------- */
+.tela{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:720px;margin:0 auto}
+.rolar{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.sub{margin:10px 0 28px;color:var(--muted)}
+.status{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .ponto{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--on);margin-right:6px;vertical-align:2px}
+.topo .voltar{padding:0 10px 0 0;font-size:17px}
+.txtbt.forte{font-weight:600}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:var(--ink);
+  padding:10px 16px;border-bottom:1px solid var(--line);min-height:64px}
+button.item:hover{background:var(--soft)}
+.item .meio{flex:1;min-width:0;display:flex;flex-direction:column}
+.item .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .pv{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .hr{font-size:12px;color:var(--muted);align-self:flex-start;margin-top:4px;font-variant-numeric:tabular-nums}
+.item.nl .nm::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-left:8px;vertical-align:2px}
+.item.nl .pv{color:var(--ink)}
+.item.parado{min-height:52px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:600;flex:none;text-transform:uppercase;color:var(--ink)}
+.pedido{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}
+.pedido span{flex:1;min-width:0}
+.secao{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding:20px 16px 6px}
+.bloco{padding:4px 16px 12px}
+.linha.fim{align-items:flex-end}
+.linha.fim > :first-child{flex:1;min-width:0}
+.arroba{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.arroba:focus-within{border-bottom-color:var(--ink)}
+.arroba span{color:var(--muted);padding-right:2px}
+.arroba input[type=text]{border:0}
+.palavras{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:0;margin:0 0 8px;list-style:none;counter-reset:p}
+.palavras li{counter-increment:p;font-size:17px;font-weight:600;padding:8px 0;border-bottom:1px solid var(--line)}
+.palavras li::before{content:counter(p);color:var(--muted);font-weight:400;display:inline-block;width:1.8em;font-size:13px}
+textarea.campo{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;
+  background:transparent;color:var(--ink);min-height:110px;resize:vertical}
+textarea.campo:focus{outline:0;border-color:var(--ink)}
+.check{display:flex;align-items:center;gap:12px;padding:12px 0;margin:0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.mut{color:var(--muted);font-size:13px}
+#entrar .vazio,#chatsLista .vazio,#amLista .vazio{text-align:center}
 </style>
 </head>
 <body>
 
-<!-- tela de entrada -->
+<!-- primeira vez: criar @ / recuperar / ver as 12 palavras -->
 <main id="entrar" hidden>
+  <div id="vNovo">
     <h1 class="marca">Z Chat</h1>
-    <p id="entrarSub">Conversa privada.</p>
-    <label for="nome">Seu nome</label>
-    <input type="text" id="nome" maxlength="30" autocomplete="nickname">
-    <div id="blocoConvite" hidden>
-      <button class="btn" id="aceitar">Entrar</button>
-    </div>
-    <div id="blocoNovo">
-      <button class="btn" id="criar">Criar conversa</button>
-      <div class="separa"></div>
-      <label for="link">Já tem um link? Cole aqui</label>
-      <input type="text" id="link" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button class="btn sec" id="entrarLink">Entrar</button>
-    </div>
-    <div class="erro" id="erroEntrar" role="alert"></div>
+    <p class="sub">Conversa privada. Sem cadastro.</p>
+    <label for="nvArroba">Escolha seu @</label>
+    <div class="arroba"><span aria-hidden="true">@</span><input type="text" id="nvArroba" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email"></div>
+    <label for="nvNome">Seu nome</label>
+    <input type="text" id="nvNome" maxlength="30" autocomplete="nickname">
+    <button class="btn" id="nvCriar">Começar</button>
+    <div class="erro" id="nvErro" role="alert"></div>
+    <div class="separa"></div>
+    <button class="btn sec" id="nvJaTenho">Já tenho minhas 12 palavras</button>
     <div class="instalar nota" hidden>
       <strong>Instalar como app</strong>
       <p class="instTxt"></p>
       <button class="btn sec instBt" hidden>Instalar</button>
     </div>
+  </div>
+
+  <div id="vRecuperar" hidden>
+    <h1 class="marca">Recuperar</h1>
+    <p class="sub">Digite suas 12 palavras, na ordem.</p>
+    <label for="rcPalavras" class="sr">12 palavras</label>
+    <textarea id="rcPalavras" class="campo" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button class="btn" id="rcEntrar">Recuperar</button>
+    <div class="erro" id="rcErro" role="alert"></div>
+    <button class="btn sec" id="rcVoltar">Voltar</button>
+  </div>
+
+  <div id="vPalavras" hidden>
+    <h1 class="marca">Suas 12 palavras</h1>
+    <p class="sub">Com elas você recupera seu @, seus amigos e suas conversas em outro aparelho. Anote num lugar seguro e não mostre pra ninguém.</p>
+    <ol class="palavras" id="plLista"></ol>
+    <button class="btn sec" id="plCopiar">Copiar</button>
+    <button class="btn" id="plOk">Já anotei</button>
+  </div>
 </main>
 
-<!-- conversa -->
-<div id="conversa" hidden>
+<!-- lista de chats -->
+<div id="inicio" class="tela" hidden>
   <header class="topo">
     <div class="titulo">
       <h1>Z Chat</h1>
-      <div id="status" aria-live="polite">conectando…</div>
+      <div class="status" id="euArroba"></div>
+    </div>
+    <button class="txtbt" id="abrirAmigos">Amigos</button>
+    <button class="txtbt" id="abrirAjustes">Ajustes</button>
+  </header>
+  <div class="rolar">
+    <div id="pedidos"></div>
+    <div id="chatsLista" role="list" aria-label="Conversas"></div>
+  </div>
+</div>
+
+<!-- amigos -->
+<div id="amigos" class="tela" hidden>
+  <header class="topo">
+    <button class="txtbt voltar" id="amVoltar" aria-label="Voltar">‹ Voltar</button>
+    <div class="titulo"><h1>Amigos</h1></div>
+    <button class="txtbt" id="amGrupo">Novo grupo</button>
+  </header>
+  <div class="rolar">
+    <div class="bloco">
+      <label for="amArroba">Adicionar pelo @</label>
+      <div class="linha fim">
+        <div class="arroba"><span aria-hidden="true">@</span><input type="text" id="amArroba" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <button class="txtbt forte" id="amEnviar">Adicionar</button>
+      </div>
+    </div>
+    <div id="amLista"></div>
+    <div class="bloco">
+      <label for="amLink">Entrar num grupo por link</label>
+      <div class="linha fim">
+        <input type="text" id="amLink" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="txtbt forte" id="amEntrarLink">Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- conversa -->
+<div id="conversa" class="tela" hidden>
+  <header class="topo">
+    <button class="txtbt voltar" id="cvVoltar" aria-label="Voltar pra lista">‹</button>
+    <div class="titulo">
+      <h1 id="cvNome">Conversa</h1>
+      <div class="status" id="status" aria-live="polite">conectando…</div>
     </div>
     <button class="txtbt" id="ligar" aria-label="Fazer videochamada">Ligar</button>
-    <button class="txtbt" id="abrirAjustes">Ajustes</button>
+    <button class="txtbt" id="abrirOpcoes" aria-label="Opções da conversa">Opções</button>
   </header>
   <div id="barraCh" hidden><span id="barraTxt"></span><button class="txtbt" id="entrarCh">Entrar</button></div>
   <div id="lista" role="log" aria-label="Mensagens" tabindex="0"></div>
@@ -229,20 +326,23 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   </div>
 </section>
 
-<!-- ajustes -->
+<!-- ajustes gerais -->
 <dialog id="ajustes" aria-labelledby="ajTit">
   <div class="dlg">
     <div class="dlg-topo">
       <h2 id="ajTit">Ajustes</h2>
-      <button class="txtbt" id="fecharAjustes">Fechar</button>
+      <button class="txtbt" data-fechar>Fechar</button>
     </div>
 
-    <h3>Link da conversa</h3>
-    <p>Quem tem o link lê tudo. Mande só pra quem é da conversa.</p>
-    <div class="linha">
-      <button class="btn" id="copiarLink">Copiar link</button>
-      <button class="btn sec" id="compartilhar" hidden>Compartilhar</button>
-    </div>
+    <h3>Você</h3>
+    <p id="ajArroba"></p>
+    <label for="ajNome" class="sr">Seu nome</label>
+    <input type="text" id="ajNome" maxlength="30">
+    <button class="btn sec" id="ajSalvarNome">Salvar nome</button>
+
+    <h3>Suas 12 palavras</h3>
+    <p>Servem pra entrar com seu @ em outro aparelho.</p>
+    <button class="btn sec" id="ajPalavras">Mostrar</button>
 
     <div class="instalar" hidden>
       <h3>Instalar como app</h3>
@@ -250,9 +350,37 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <button class="btn sec instBt" hidden>Instalar</button>
     </div>
 
-    <h3>Seu nome</h3>
-    <input type="text" id="novoNome" maxlength="30" aria-label="Seu nome">
-    <button class="btn sec" id="salvarNome">Salvar</button>
+    <h3>Notificações</h3>
+    <p id="notifTxt">Só chegam com o Z Chat aberto, mesmo minimizado.</p>
+    <button class="btn sec" id="ativarNotif">Ativar</button>
+
+    <h3>Este aparelho</h3>
+    <button class="btn perigo" id="ajSair">Sair deste aparelho</button>
+    <p>Pra voltar, use suas 12 palavras.</p>
+  </div>
+</dialog>
+
+<!-- opções da conversa -->
+<dialog id="opcoes" aria-labelledby="opTit">
+  <div class="dlg">
+    <div class="dlg-topo">
+      <h2 id="opTit">Opções</h2>
+      <button class="txtbt" data-fechar>Fechar</button>
+    </div>
+
+    <h3 id="opNomeTit">Nome da conversa</h3>
+    <p id="opNomeTxt"></p>
+    <label for="opNome" class="sr">Nome</label>
+    <input type="text" id="opNome" maxlength="40">
+    <button class="btn sec" id="opSalvarNome">Salvar</button>
+
+    <div id="opGrupo">
+      <h3>Pessoas</h3>
+      <p id="opMembros"></p>
+      <button class="btn sec" id="opAdicionar">Adicionar amigos</button>
+      <button class="btn sec" id="opLink">Copiar link do grupo</button>
+      <p>Quem tem o link entra e lê tudo.</p>
+    </div>
 
     <h3>Mensagens temporárias</h3>
     <p id="tempTxt">Desligado.</p>
@@ -278,32 +406,55 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     </div>
     <button class="btn sec" id="tempAplicar">Aplicar</button>
 
-    <h3>Notificações</h3>
-    <p id="notifTxt">Só chegam com o Z Chat aberto, mesmo minimizado.</p>
-    <button class="btn sec" id="ativarNotif">Ativar</button>
+    <h3>Sair</h3>
+    <button class="btn perigo" id="opSair">Sair do grupo</button>
+  </div>
+</dialog>
 
-    <h3>Este aparelho</h3>
-    <button class="btn perigo" id="sair">Sair da conversa</button>
-    <p>As mensagens continuam lá. Pra voltar, use o link.</p>
+<!-- escolher amigos (novo grupo / adicionar ao grupo) -->
+<dialog id="escolher" aria-labelledby="esTit">
+  <div class="dlg">
+    <div class="dlg-topo">
+      <h2 id="esTit">Novo grupo</h2>
+      <button class="txtbt" data-fechar>Fechar</button>
+    </div>
+    <div id="esNomeBloco">
+      <label for="esNome">Nome do grupo</label>
+      <input type="text" id="esNome" maxlength="40">
+    </div>
+    <h3>Amigos</h3>
+    <div id="esLista"></div>
+    <button class="btn" id="esOk">Criar grupo</button>
   </div>
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script>
 "use strict";
-const DB_URL = "https://sintonia-a-dois-default-rtdb.firebaseio.com";
+const FB = {
+  apiKey: "AIzaSyDNfJVqA8x0CYYBx3Hk5HX6mBj0m0CNKAU",
+  authDomain: "zchat-64ed8f.firebaseapp.com",
+  databaseURL: "https://zchat-64ed8f-default-rtdb.firebaseio.com",
+  projectId: "zchat-64ed8f",
+  appId: "1:719240912278:web:f2df31718d17c5a54511b7",
+};
+// banco da primeira versão (só pra trazer o histórico da conversa antiga)
+const DB_ANTIGO = "https://sintonia-a-dois-default-rtdb.firebaseio.com";
 // STUN acha o caminho direto entre os aparelhos. Se alguma rede bloquear,
 // dá pra pôr aqui um servidor TURN: {urls:"turn:...", username:"...", credential:"..."}
 const ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
 const PAGE = 80, MAX_TXT = 4000;
+const PALAVRAS = "abacate abaixo abalar abater abduzir abelha aberto abismo abotoar abranger abreviar abrigar abrupto absinto absoluto absurdo abutre acabado acalmar acampar acanhar acaso aceitar acelerar acenar acervo acessar acetona achatar acidez acima acionado acirrar aclamar aclive acolhida acomodar acoplar acordar acumular acusador adaptar adega adentro adepto adequar aderente adesivo adeus adiante aditivo adjetivo adjunto admirar adorar adquirir adubo adverso advogado aeronave afastar aferir afetivo afinador afivelar aflito afluente afrontar agachar agarrar agasalho agenciar agilizar agiota agitado agora agradar agreste agrupar aguardar agulha ajoelhar ajudar ajustar alameda alarme alastrar alavanca albergue albino alcatra aldeia alecrim alegria alertar alface alfinete algum alheio aliar alicate alienar alinhar aliviar almofada alocar alpiste alterar altitude alucinar alugar aluno alusivo alvo amaciar amador amarelo amassar ambas ambiente ameixa amenizar amido amistoso amizade amolador amontoar amoroso amostra amparar ampliar ampola anagrama analisar anarquia anatomia andaime anel anexo angular animar anjo anomalia anotado ansioso anterior anuidade anunciar anzol apagador apalpar apanhado apego apelido apertada apesar apetite apito aplauso aplicada apoio apontar aposta aprendiz aprovar aquecer arame aranha arara arcada ardente areia arejar arenito aresta argiloso argola arma arquivo arraial arrebate arriscar arroba arrumar arsenal arterial artigo arvoredo asfaltar asilado aspirar assador assinar assoalho assunto astral atacado atadura atalho atarefar atear atender aterro ateu atingir atirador ativo atoleiro atracar atrevido atriz atual atum auditor aumentar aura aurora autismo autoria autuar avaliar avante avaria avental avesso aviador avisar avulso axila azarar azedo azeite azulejo babar babosa bacalhau bacharel bacia bagagem baiano bailar baioneta bairro baixista bajular baleia baliza balsa banal bandeira banho banir banquete barato barbado baronesa barraca barulho baseado bastante batata batedor batida batom batucar baunilha beber beijo beirada beisebol beldade beleza belga beliscar bendito bengala benzer berimbau berlinda berro besouro bexiga bezerro bico bicudo bienal bifocal bifurcar bigorna bilhete bimestre bimotor biologia biombo biosfera bipolar birrento biscoito bisneto bispo bissexto bitola bizarro blindado bloco bloquear boato bobagem bocado bocejo bochecha boicotar bolada boletim bolha bolo bombeiro bonde boneco bonita borbulha borda boreal borracha bovino boxeador branco brasa braveza breu briga brilho brincar broa brochura bronzear broto bruxo bucha budismo bufar bule buraco busca busto buzina cabana cabelo cabide cabo cabrito cacau cacetada cachorro cacique cadastro cadeado cafezal caiaque caipira caixote cajado caju calafrio calcular caldeira calibrar calmante calota camada cambista camisa camomila campanha camuflar canavial cancelar caneta canguru canhoto canivete canoa cansado cantar canudo capacho capela capinar capotar capricho captador capuz caracol carbono cardeal careca carimbar carneiro carpete carreira cartaz carvalho casaco casca casebre castelo casulo catarata cativar caule causador cautelar cavalo caverna cebola cedilha cegonha celebrar celular cenoura censo centeio cercar cerrado certeiro cerveja cetim cevada chacota chaleira chamado chapada charme chatice chave chefe chegada cheiro cheque chicote chifre chinelo chocalho chover chumbo chutar chuva cicatriz ciclone cidade cidreira ciente cigana cimento cinto cinza ciranda circuito cirurgia citar clareza clero clicar clone clube coado coagir cobaia cobertor cobrar cocada coelho coentro coeso cogumelo coibir coifa coiote colar coleira colher colidir colmeia colono coluna comando combinar comentar comitiva comover complexo comum concha condor conectar confuso congelar conhecer conjugar consumir contrato convite cooperar copeiro copiador copo coquetel coragem cordial corneta coronha corporal correio cortejo coruja corvo cosseno costela cotonete couro couve covil cozinha cratera cravo creche credor creme crer crespo criada criminal crioulo crise criticar crosta crua cruzeiro cubano cueca cuidado cujo culatra culminar culpar cultura cumprir cunhado cupido curativo curral cursar curto cuspir custear cutelo damasco datar debater debitar deboche debulhar decalque decimal declive decote decretar dedal dedicado deduzir defesa defumar degelo degrau degustar deitado deixar delator delegado delinear delonga demanda demitir demolido dentista depenado depilar depois depressa depurar deriva derramar desafio desbotar descanso desenho desfiado desgaste desigual deslize desmamar desova despesa destaque desviar detalhar detentor detonar detrito deusa dever devido devotado dezena diagrama dialeto didata difuso digitar dilatado diluente diminuir dinastia dinheiro diocese direto discreta disfarce disparo disquete dissipar distante ditador diurno diverso divisor divulgar dizer dobrador dolorido domador dominado donativo donzela dormente dorsal dosagem dourado doutor drenagem drible drogaria duelar duende dueto duplo duquesa durante duvidoso eclodir ecoar ecologia edificar edital educado efeito efetivar ejetar elaborar eleger eleitor elenco elevador eliminar elogiar embargo embolado embrulho embutido emenda emergir emissor empatia empenho empinado empolgar emprego empurrar emulador encaixe encenado enchente encontro endeusar endossar enfaixar enfeite enfim engajado engenho englobar engomado engraxar enguia enjoar enlatar enquanto enraizar enrolado enrugar ensaio enseada ensino ensopado entanto enteado entidade entortar entrada entulho envergar enviado envolver enxame enxerto enxofre enxuto epiderme equipar ereto erguido errata erva ervilha esbanjar esbelto escama escola escrita escuta esfinge esfolar esfregar esfumado esgrima esmalte espanto espelho espiga esponja espreita espumar esquerda estaca esteira esticar estofado estrela estudo esvaziar etanol etiqueta euforia europeu evacuar evaporar evasivo eventual evidente evoluir exagero exalar examinar exato exausto excesso excitar exclamar executar exemplo exibir exigente exonerar expandir expelir expirar explanar exposto expresso expulsar externo extinto extrato fabricar fabuloso faceta facial fada fadiga faixa falar falta familiar fandango fanfarra fantoche fardado farelo farinha farofa farpa fartura fatia fator favorita faxina fazenda fechado feijoada feirante felino feminino fenda feno fera feriado ferrugem ferver festejar fetal feudal fiapo fibrose ficar ficheiro figurado fileira filho filme filtrar firmeza fisgada fissura fita fivela fixador fixo flacidez flamingo flanela flechada flora flutuar fluxo focal focinho fofocar fogo foguete foice folgado folheto forjar formiga forno forte fosco fossa fragata fralda frango frasco fraterno freira frente fretar frieza friso fritura fronha frustrar fruteira fugir fulano fuligem fundar fungo funil furador furioso futebol gabarito gabinete gado gaiato gaiola gaivota galega galho galinha galocha ganhar garagem garfo gargalo garimpo garoupa garrafa gasoduto gasto gata gatilho gaveta gazela gelado geleia gelo gemada gemer gemido generoso gengiva genial genoma genro geologia gerador germinar gesso gestor ginasta gincana gingado girafa girino glacial glicose global glorioso goela goiaba golfe golpear gordura gorjeta gorro gostoso goteira governar gracejo gradual grafite gralha grampo granada gratuito graveto graxa grego grelhar greve grilo grisalho gritaria grosso grotesco grudado grunhido gruta guache guarani guaxinim guerrear guiar guincho guisado gula guloso guru habitar harmonia haste haver hectare herdar heresia hesitar hiato hibernar hidratar hiena hino hipismo hipnose hipoteca hoje holofote homem honesto honrado hormonal hospedar humorado iate ideia idoso ignorado igreja iguana ileso ilha iludido iluminar ilustrar imagem imediato imenso imersivo iminente imitador imortal impacto impedir implante impor imprensa impune imunizar inalador inapto inativo incenso inchar incidir incluir incolor indeciso indireto indutor ineficaz inerente infantil infestar infinito inflamar informal infrator ingerir inibido inicial inimigo injetar inocente inodoro inovador inox inquieto inscrito inseto insistir inspetor instalar insulto intacto integral intimar intocado intriga invasor inverno invicto invocar iogurte iraniano ironizar irreal irritado isca isento isolado isqueiro italiano janeiro jangada janta jararaca jardim jarro jasmim jato javali jazida jejum joaninha joelhada jogador joia jornal jorrar jovem juba judeu judoca juiz julgador julho jurado jurista juro justa labareda laboral lacre lactante ladrilho lagarta lagoa laje lamber lamentar laminar lampejo lanche lapidar lapso laranja lareira largura lasanha lastro lateral latido lavanda lavoura lavrador laxante lazer lealdade lebre legado legendar legista leigo leiloar leitura lembrete leme lenhador lentilha leoa lesma leste letivo letreiro levar leveza levitar liberal libido liderar ligar ligeiro limitar limoeiro limpador linda linear linhagem liquidez listagem lisura litoral livro lixa lixeira locador locutor lojista lombo lona longe lontra lorde lotado loteria loucura lousa louvar luar lucidez lucro luneta lustre lutador luva macaco macete machado macio madeira madrinha magnata magreza maior mais malandro malha malote maluco mamilo mamoeiro mamute manada mancha mandato manequim manhoso manivela manobrar mansa manter manusear mapeado maquinar marcador maresia marfim margem marinho marmita maroto marquise marreco martelo marujo mascote masmorra massagem mastigar matagal materno matinal matutar maxilar medalha medida medusa megafone meiga melancia melhor membro memorial menino menos mensagem mental merecer mergulho mesada mesclar mesmo mesquita mestre metade meteoro metragem mexer mexicano micro migalha migrar milagre milenar milhar mimado minerar minhoca ministro minoria miolo mirante mirtilo misturar mocidade moderno modular moeda moer moinho moita moldura moleza molho molinete molusco montanha moqueca morango morcego mordomo morena mosaico mosquete mostarda motel motim moto motriz muda muito mulata mulher multar mundial munido muralha murcho muscular museu musical nacional nadador naja namoro narina narrado nascer nativa natureza navalha navegar navio neblina nebuloso negativa negociar negrito nervoso neta neural nevasca nevoeiro ninar ninho nitidez nivelar nobreza noite noiva nomear nominal nordeste nortear notar noticiar noturno novelo novilho novo nublado nudez numeral nupcial nutrir nuvem obcecado obedecer objetivo obrigado obscuro obstetra obter obturar ocidente ocioso ocorrer oculista ocupado ofegante ofensiva oferenda oficina ofuscado ogiva olaria oleoso olhar oliveira ombro omelete omisso omitir ondulado oneroso ontem opcional operador oponente oportuno oposto orar orbitar ordem ordinal orfanato orgasmo orgulho oriental origem oriundo orla ortodoxo orvalho oscilar ossada osso ostentar otimismo ousadia outono outubro ouvido ovelha ovular oxidar oxigenar pacato paciente pacote pactuar padaria padrinho pagar pagode painel pairar paisagem palavra palestra palheta palito palmada palpitar pancada panela panfleto panqueca pantanal papagaio papelada papiro parafina parcial pardal parede partida pasmo passado pastel patamar patente patinar patrono paulada pausar peculiar pedalar pedestre pediatra pedra pegada peitoral peixe pele pelicano penca pendurar peneira penhasco pensador pente perceber perfeito pergunta perito permitir perna perplexo persiana pertence peruca pescado pesquisa pessoa petiscar piada picado piedade pigmento pilastra pilhado pilotar pimenta pincel pinguim pinha pinote pintar pioneiro pipoca piquete piranha pires pirueta piscar pistola pitanga pivete planta plaqueta platina plebeu plumagem pluvial pneu poda poeira poetisa polegada policiar poluente polvilho pomar pomba ponderar pontaria populoso porta possuir postal pote poupar pouso povoar praia prancha prato praxe prece predador prefeito premiar prensar preparar presilha pretexto prevenir prezar primata princesa prisma privado processo produto profeta proibido projeto prometer propagar prosa protetor provador publicar pudim pular pulmonar pulseira punhal punir pupilo pureza puxador quadra quantia quarto quase quebrar queda queijo quente querido quimono quina quiosque rabanada rabisco rachar racionar radial raiar rainha raio raiva rajada ralado ramal ranger ranhura rapadura rapel rapidez raposa raquete raridade rasante rascunho rasgar raspador rasteira rasurar ratazana ratoeira realeza reanimar reaver rebaixar rebelde rebolar recado recente recheio recibo recordar recrutar recuar rede redimir redonda reduzida reenvio refinar refletir refogar refresco refugiar regalia regime regra reinado reitor rejeitar relativo remador remendo remorso renovado reparo repelir repleto repolho represa repudiar requerer resenha resfriar resgatar residir resolver respeito ressaca restante resumir retalho reter retirar retomada retratar revelar revisor revolta riacho rica rigidez rigoroso rimar ringue risada risco risonho robalo rochedo rodada rodeio rodovia roedor roleta romano roncar rosado roseira rosto rota roteiro rotina rotular rouco roupa roxo rubro rugido rugoso ruivo rumo rupestre russo sabor saciar sacola sacudir sadio safira saga sagrada saibro salada saleiro salgado saliva salpicar salsicha saltar salvador sambar samurai sanar sanfona sangue sanidade sapato sarda sargento sarjeta saturar saudade saxofone sazonal secar secular seda sedento sediado sedoso sedutor segmento segredo segundo seiva seleto selvagem semanal semente senador senhor sensual sentado separado sereia seringa serra servo setembro setor sigilo silhueta silicone simetria simpatia simular sinal sincero singular sinopse sintonia sirene siri situado soberano sobra socorro sogro soja solda soletrar solteiro sombrio sonata sondar sonegar sonhador sono soprano soquete sorrir sorteio sossego sotaque soterrar sovado sozinho suavizar subida submerso subsolo subtrair sucata sucesso suco sudeste sufixo sugador sugerir sujeito sulfato sumir suor superior suplicar suposto suprimir surdina surfista surpresa surreal surtir suspiro sustento tabela tablete tabuada tacho tagarela talher talo talvez tamanho tamborim tampa tangente tanto tapar tapioca tardio tarefa tarja tarraxa tatuagem taurino taxativo taxista teatral tecer tecido teclado tedioso teia teimar telefone telhado tempero tenente tensor tentar termal terno terreno tese tesoura testado teto textura texugo tiara tigela tijolo timbrar timidez tingido tinteiro tiragem titular toalha tocha tolerar tolice tomada tomilho tonel tontura topete tora torcido torneio torque torrada torto tostar touca toupeira toxina trabalho tracejar tradutor trafegar trajeto trama trancar trapo traseiro tratador travar treino tremer trepidar trevo triagem tribo triciclo tridente trilogia trindade triplo triturar triunfal trocar trombeta trova trunfo truque tubular tucano tudo tulipa tupi turbo turma turquesa tutelar tutorial uivar umbigo unha unidade uniforme urologia urso urtiga urubu usado usina usufruir vacina vadiar vagaroso vaidoso vala valente validade valores vantagem vaqueiro varanda vareta varrer vascular vasilha vassoura vazar vazio veado vedar vegetar veicular veleiro velhice veludo vencedor vendaval venerar ventre verbal verdade vereador vergonha vermelho verniz versar vertente vespa vestido vetorial viaduto viagem viajar viatura vibrador videira vidraria viela viga vigente vigiar vigorar vilarejo vinco vinheta vinil violeta virada virtude visitar visto vitral viveiro vizinho voador voar vogal volante voleibol voltagem volumoso vontade vulto vuvuzela xadrez xarope xeque xeretar xerife xingar zangado zarpar zebu zelador zombar zoologia zumbido".split(" ");
 
 const $ = s => document.querySelector(s);
 const te = new TextEncoder(), td = new TextDecoder();
+const TS = () => firebase.database.ServerValue.TIMESTAMP;
 
-// ?perfil=b separa os dados locais (só pra testar duas pessoas no mesmo navegador)
+// ?perfil=b separa os dados locais (só pra testar várias pessoas no mesmo navegador)
 const PERFIL = new URLSearchParams(location.search).get("perfil") || "";
 const store = {
   k: k => "papo" + (PERFIL ? "-" + PERFIL : "") + "-" + k,
@@ -332,6 +483,9 @@ function toast(msg, ms = 3200){
   const t = $("#toast"); t.textContent = msg; t.classList.add("on");
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), ms);
 }
+function tela(id){
+  for (const t of ["entrar", "inicio", "amigos", "conversa"]) $("#" + t).hidden = t !== id;
+}
 
 // altura certa com teclado aberto no iPhone
 if (window.visualViewport){
@@ -339,117 +493,618 @@ if (window.visualViewport){
   visualViewport.addEventListener("resize", fit); fit();
 }
 
-/* ================= identidade local ================= */
-let autor = store.get("autor");
-if (!autor){ autor = b64u(rand(9)); store.set("autor", autor); }
-const sessao = b64u(rand(9));            // muda a cada abertura (presença e chamada)
-let myName = store.get("nome") || "";
-let secret = null, roomId = null, key = null;
-let db = null, roomRef = null, mRef = null;
+/* ================= estado ================= */
+const autorAntigo = store.get("autor");   // id da primeira versão (pra reconhecer mensagens antigas minhas)
+const sessao = b64u(rand(9));             // muda a cada abertura (presença e chamada)
+let app, db, auth, uid = null;
+let conta = null;                         // { h, nome, priv, pub }
+let cofreRef = null, cofreKey = null, donoS = null, semente = null;
 let serverOff = 0; const now = () => Date.now() + serverOff;
+let conectado = false;
+const chats = new Map();                  // id da sala -> chat
+const amigos = new Map();                 // @ -> { h, nome, estado }
+const pedidos = new Map();                // chave -> pedido de amizade recebido
+let atual = null, sala = null, roomRef = null, mRef = null;
+let conviteLink = null;
 
 /* ================= criptografia ================= */
-// Do segredo do link saem duas coisas independentes:
-//  - o endereço da sala no banco (o servidor só vê isso)
-//  - a chave AES-256-GCM (nunca sai do aparelho)
-async function derive(sec){
-  const raw = unb64u(sec);
-  if (raw.length !== 32) throw new Error("link inválido");
-  const base = await crypto.subtle.importKey("raw", raw, "HKDF", false, ["deriveBits", "deriveKey"]);
-  const p = info => ({ name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: te.encode(info) });
-  roomId = hex(await crypto.subtle.deriveBits(p("papo/sala/v1"), base, 160));
-  key = await crypto.subtle.deriveKey(p("papo/chave/v1"), base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-}
-async function seal(obj, kind){
+const hkp = info => ({ name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: te.encode(info) });
+const AES = { name: "AES-GCM", length: 256 };
+async function cifra(k, obj, aad){
   const iv = rand(12);
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: te.encode(roomId + "|" + kind) }, key, te.encode(JSON.stringify(obj)));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: te.encode(aad) }, k, te.encode(JSON.stringify(obj)));
   const out = new Uint8Array(12 + ct.byteLength); out.set(iv); out.set(new Uint8Array(ct), 12);
   return b64u(out);
 }
-async function unseal(str, kind){
+async function decifra(k, str, aad){
   try {
     const b = unb64u(str);
-    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12), additionalData: te.encode(roomId + "|" + kind) }, key, b.slice(12));
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12), additionalData: te.encode(aad) }, k, b.slice(12));
     return JSON.parse(td.decode(pt));
   } catch { return null; }
 }
+// Cada conversa tem um segredo de 32 bytes. Dele saem o endereço da sala
+// (o servidor só vê isso) e a chave AES-256-GCM (só nos aparelhos).
+async function derivaSala(sec){
+  const raw = unb64u(sec);
+  if (raw.length !== 32) throw new Error("link inválido");
+  const base = await crypto.subtle.importKey("raw", raw, "HKDF", false, ["deriveBits", "deriveKey"]);
+  return {
+    id: hex(await crypto.subtle.deriveBits(hkp("papo/sala/v1"), base, 160)),
+    key: await crypto.subtle.deriveKey(hkp("papo/chave/v1"), base, AES, false, ["encrypt", "decrypt"]),
+  };
+}
+const seal = (obj, kind) => cifra(sala.key, obj, sala.id + "|" + kind);
+const unseal = (str, kind, s = sala) => decifra(s.key, str, s.id + "|" + kind);
 const linkFor = sec => location.origin + location.pathname + "#" + sec;
 function parseLink(txt){
   const m = String(txt || "").trim().match(/(?:#|^)([A-Za-z0-9_-]{43})\s*$/);
   return m ? m[1] : null;
 }
 
-/* ================= entrada ================= */
-let convite = null;
-function showEntrar(){
-  $("#conversa").hidden = true; $("#entrar").hidden = false;
-  $("#nome").value = myName;
-  $("#blocoConvite").hidden = !convite; $("#blocoNovo").hidden = !!convite;
-  $("#entrarSub").textContent = convite ? "Você foi convidado pra uma conversa." : "Conversa privada.";
-  setTimeout(() => $("#nome").focus(), 50);
+/* ================= 12 palavras ================= */
+// Padrão BIP39 (lista em português): 128 bits aleatórios + 4 de conferência.
+// Delas saem: onde fica o cofre da conta, a chave do cofre e a prova de dono do @.
+const sha256 = async b => new Uint8Array(await crypto.subtle.digest("SHA-256", b));
+async function paraPalavras(ent){
+  let bits = "";
+  for (const x of ent) bits += x.toString(2).padStart(8, "0");
+  bits += ((await sha256(ent))[0] >> 4).toString(2).padStart(4, "0");
+  const out = [];
+  for (let i = 0; i < 132; i += 11) out.push(PALAVRAS[parseInt(bits.slice(i, i + 11), 2)]);
+  return out;
 }
-function pegaNome(){
-  const n = $("#nome").value.trim().slice(0, 30);
-  if (!n){ $("#erroEntrar").textContent = "Coloca seu nome primeiro."; $("#nome").focus(); return null; }
-  return n;
+async function dePalavras(txt){
+  const ws = txt.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z]+/).filter(Boolean);
+  if (ws.length !== 12) throw new Error("São 12 palavras (achei " + ws.length + ").");
+  let bits = "";
+  for (const w of ws){
+    let i = PALAVRAS.indexOf(w);
+    if (i < 0 && w.length >= 4) i = PALAVRAS.findIndex(p => p.startsWith(w.slice(0, 4)));
+    if (i < 0) throw new Error("\"" + w + "\" não é uma das palavras.");
+    bits += i.toString(2).padStart(11, "0");
+  }
+  const ent = new Uint8Array(16);
+  for (let i = 0; i < 16; i++) ent[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+  if (((await sha256(ent))[0] >> 4) !== parseInt(bits.slice(128), 2)) throw new Error("Alguma palavra está errada ou fora de ordem.");
+  return ent;
 }
-async function entrarCom(sec, novo){
-  const n = pegaNome(); if (!n) return;
-  myName = n; store.set("nome", n);
-  secret = sec; store.set("segredo", sec);
-  await abrirSala();
-  if (novo){ abrirAjustes(); toast("Conversa criada. Agora manda o link."); }
+async function abrirSemente(ent){
+  semente = ent;
+  const base = await crypto.subtle.importKey("raw", ent, "HKDF", false, ["deriveBits", "deriveKey"]);
+  const cofreId = hex(await crypto.subtle.deriveBits(hkp("zchat/cofre/id"), base, 160));
+  cofreKey = await crypto.subtle.deriveKey(hkp("zchat/cofre/chave"), base, AES, false, ["encrypt", "decrypt"]);
+  donoS = b64u(await crypto.subtle.deriveBits(hkp("zchat/dono"), base, 256));
+  cofreRef = db.ref("cofre/" + cofreId);
 }
-$("#criar").onclick = () => entrarCom(b64u(rand(32)), true);
-$("#aceitar").onclick = () => entrarCom(convite, false);
-$("#entrarLink").onclick = () => {
-  const s = parseLink($("#link").value);
-  if (!s){ $("#erroEntrar").textContent = "Esse link não parece certo. Copia ele inteiro."; return; }
-  entrarCom(s, false);
+
+/* ================= conta ================= */
+const ECDH = { name: "ECDH", namedCurve: "P-256" };
+const validaArroba = h => /^[a-z0-9_.]{3,20}$/.test(h);
+const limpaArroba = s => String(s || "").trim().toLowerCase().replace(/^@/, "");
+
+async function carregarConta(){
+  const s = await cofreRef.child("perfil").once("value");
+  const o = s.exists() ? await decifra(cofreKey, s.val(), "perfil") : null;
+  if (!o || !o.h || !o.priv) return false;
+  conta = {
+    h: o.h, nome: o.nome || o.h, pub: o.pub,
+    priv: await crypto.subtle.importKey("jwk", o.priv, ECDH, false, ["deriveBits"]),
+  };
+  // este aparelho passa a poder mexer no @ (o banco confere a prova)
+  await db.ref("dono/" + conta.h + "/uids/" + uid).set(donoS);
+  return true;
+}
+
+async function criarConta(h, nome){
+  if (!validaArroba(h)) throw new Error("Use de 3 a 20 letras minúsculas, números, ponto ou _.");
+  if ((await db.ref("perfil/" + h).once("value")).exists()) throw new Error("O @" + h + " já é de alguém.");
+  await abrirSemente(rand(16));
+  const par = await crypto.subtle.generateKey(ECDH, true, ["deriveBits"]);
+  const pub = b64u(await crypto.subtle.exportKey("raw", par.publicKey));
+  const priv = await crypto.subtle.exportKey("jwk", par.privateKey);
+  try {
+    await db.ref().update({
+      ["dono/" + h + "/s"]: donoS,
+      ["dono/" + h + "/uids/" + uid]: donoS,
+      ["perfil/" + h]: { pub, t: TS() },
+    });
+  } catch { throw new Error("O @" + h + " acabou de ser pego. Tente outro."); }
+  await cofreRef.child("perfil").set(await cifra(cofreKey, { h, nome, pub, priv }, "perfil"));
+  store.set("semente", b64u(semente));
+  conta = { h, nome, pub, priv: await crypto.subtle.importKey("jwk", priv, ECDH, false, ["deriveBits"]) };
+}
+
+async function salvarPerfil(){
+  const s = await cofreRef.child("perfil").once("value");
+  const o = await decifra(cofreKey, s.val(), "perfil");
+  if (!o) return;
+  o.nome = conta.nome;
+  await cofreRef.child("perfil").set(await cifra(cofreKey, o, "perfil"));
+}
+
+/* ---------- telas da primeira vez ---------- */
+function mostraEntrar(v){
+  tela("entrar");
+  for (const x of ["vNovo", "vRecuperar", "vPalavras"]) $("#" + x).hidden = x !== v;
+}
+$("#nvCriar").onclick = async () => {
+  const h = limpaArroba($("#nvArroba").value), nome = $("#nvNome").value.trim().slice(0, 30);
+  const erro = $("#nvErro"); erro.textContent = "";
+  if (!nome){ erro.textContent = "Coloque seu nome."; return; }
+  const bt = $("#nvCriar"); bt.disabled = true;
+  try {
+    await criarConta(h, nome);
+    await migrarAntiga();
+    await mostrarPalavras(true);
+  } catch (e){ erro.textContent = e.message; }
+  bt.disabled = false;
 };
-$("#link").addEventListener("keydown", e => { if (e.key === "Enter") $("#entrarLink").click(); });
+$("#nvArroba").addEventListener("input", e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ""); });
+$("#nvJaTenho").onclick = () => mostraEntrar("vRecuperar");
+$("#rcVoltar").onclick = () => mostraEntrar("vNovo");
+$("#rcEntrar").onclick = async () => {
+  const erro = $("#rcErro"); erro.textContent = "";
+  const bt = $("#rcEntrar"); bt.disabled = true;
+  try {
+    await abrirSemente(await dePalavras($("#rcPalavras").value));
+    if (!(await carregarConta())) throw new Error("Não achei nenhum @ com essas palavras.");
+    store.set("semente", b64u(semente));
+    $("#rcPalavras").value = "";
+    iniciarApp();
+  } catch (e){ erro.textContent = e.message; }
+  bt.disabled = false;
+};
+let palavrasDepois = false;
+async function mostrarPalavras(primeira){
+  palavrasDepois = primeira;
+  const ws = await paraPalavras(semente);
+  const ol = $("#plLista"); ol.replaceChildren();
+  for (const w of ws){ const li = document.createElement("li"); li.textContent = w; ol.append(li); }
+  $("#plOk").textContent = primeira ? "Já anotei" : "Voltar";
+  mostraEntrar("vPalavras");
+}
+$("#plCopiar").onclick = async () => {
+  const txt = (await paraPalavras(semente)).join(" ");
+  try { await navigator.clipboard.writeText(txt); toast("Copiadas. Guarde num lugar seguro."); }
+  catch { prompt("Suas 12 palavras:", txt); }
+};
+$("#plOk").onclick = () => { $("#plLista").replaceChildren(); if (palavrasDepois) iniciarApp(); else tela("inicio"); };
 
-/* ================= sala ================= */
-const msgs = new Map();
-const pend = new Set();
-let oldestKey = null, hasMore = false, live = false, conectado = false, forceBottom = true;
-let unread = 0;
+// Primeira versão do Z Chat: guardava 1 conversa por link no aparelho, em outro banco.
+// Traz essa conversa (com o histórico) pra lista de chats.
+async function migrarAntiga(){
+  const sec = store.get("segredo");
+  if (!sec || !parseLink(sec)) return;
+  try {
+    const s = await derivaSala(sec);
+    const velho = firebase.initializeApp({ databaseURL: DB_ANTIGO }, "antigo" + PERFIL).database();
+    const v = (await velho.ref("salas/" + s.id).once("value")).val() || {};
+    const upd = {};
+    if (v.m) for (const [k, x] of Object.entries(v.m)) upd["salas/" + s.id + "/m/" + k] = x;
+    if (v.cfg) upd["salas/" + s.id + "/cfg"] = v.cfg;
+    if (Object.keys(upd).length) await db.ref().update(upd);
+    await salvarChat({ s: sec, tipo: "grupo" });
+    store.del("segredo");
+  } catch (e){ console.error("migração", e); }
+}
 
-async function abrirSala(){
-  await derive(secret);
-  $("#entrar").hidden = true; $("#conversa").hidden = false;
-  navigator.storage?.persist?.().catch(() => {});
+/* ================= cofre: chats e amigos ================= */
+// Tudo da conta fica cifrado em cofre/<id>: só quem tem as 12 palavras abre.
+async function salvarChat(info){
+  const s = await derivaSala(info.s);
+  const velho = chats.get(s.id);
+  const dados = { s: info.s, tipo: info.tipo, amigo: info.amigo || velho?.amigo || null,
+    apelido: info.apelido !== undefined ? info.apelido : (velho?.apelido || ""), t: velho?.t || Date.now() };
+  await cofreRef.child("chats/" + s.id).set(await cifra(cofreKey, dados, "chat|" + s.id));
+  return s.id;
+}
+async function salvarAmigo(h, nome, estado){
+  const velho = amigos.get(h);
+  const dados = { h, nome: nome || velho?.nome || "", estado, t: velho?.t || Date.now() };
+  amigos.set(h, dados);
+  await cofreRef.child("amigos/" + h).set(await cifra(cofreKey, dados, "amigo|" + h));
+}
 
-  firebase.initializeApp({ databaseURL: DB_URL });
-  db = firebase.database();
-  roomRef = db.ref("salas/" + roomId);
-  mRef = roomRef.child("m");
+async function onChats(s){
+  const v = s.val() || {}, vistos = new Set();
+  await Promise.all(Object.entries(v).map(async ([id, c]) => {
+    const o = await decifra(cofreKey, c, "chat|" + id);
+    if (!o || !o.s) return;
+    vistos.add(id);
+    let ch = chats.get(id);
+    if (!ch){
+      const sl = await derivaSala(o.s);
+      if (chats.has(id)) return;
+      ch = { id, key: sl.key, s: o.s, ultima: null, membros: {}, chId: null, nomeGrupo: "", lis: [] };
+      chats.set(id, ch);
+      vigiar(ch);
+    }
+    Object.assign(ch, { tipo: o.tipo, amigo: o.amigo, apelido: o.apelido || "", t: o.t || 0 });
+  }));
+  for (const id of [...chats.keys()]) if (!vistos.has(id)){
+    const ch = chats.get(id);
+    ch.lis.forEach(([q, ev, cb]) => q.off(ev, cb));
+    chats.delete(id);
+    if (atual === id) fecharChat();
+  }
+  renderChats();
+  if (atual) $("#cvNome").textContent = nomeChat(chats.get(atual));
+}
+async function onAmigos(s){
+  const v = s.val() || {};
+  amigos.clear();
+  await Promise.all(Object.entries(v).map(async ([h, c]) => {
+    const o = await decifra(cofreKey, c, "amigo|" + h);
+    if (o) amigos.set(h, o);
+  }));
+  renderChats(); renderAmigos();
+}
 
-  db.ref(".info/serverTimeOffset").on("value", s => { serverOff = s.val() || 0; });
-  db.ref(".info/connected").on("value", s => {
-    conectado = !!s.val();
-    if (conectado) anunciar();
-    mostraStatus();
+function nomeChat(c){
+  if (!c) return "";
+  if (c.apelido) return c.apelido;
+  if (c.tipo === "dm") return amigos.get(c.amigo)?.nome || "@" + c.amigo;
+  return c.nomeGrupo || "Grupo";
+}
+
+/* ================= vigiar todas as conversas ================= */
+// Pra lista: última mensagem, não lidas, nome do grupo e chamada tocando.
+function vigiar(c){
+  const r = db.ref("salas/" + c.id);
+  const desde = now() - 5000;
+  const on = (q, ev, cb) => { q.on(ev, cb, e => console.error(e)); c.lis.push([q, ev, cb]); };
+  on(r.child("m").limitToLast(1), "child_added", async s => {
+    const v = s.val(); if (!v) return;
+    const o = await decifra(c.key, v.c, c.id + "|m");
+    const t = typeof v.t === "number" ? v.t : now();
+    c.ultima = o ? { k: s.key, x: String(o.x || ""), n: String(o.n || ""), d: o.d, t, e: o.e || 0, sis: !!o.s } : { k: s.key, x: "", t };
+    const minha = o && meu(c.ultima);
+    if (!minha && t > desde && o && !o.s && !(c.ultima.e && c.ultima.e <= now())){
+      if (atual !== c.id || document.hidden) avisarMsg(c);
+    }
+    if (atual === c.id && !document.hidden) marcarLido(c);
+    renderChats();
   });
-  const falhou = e => { console.error(e); toast("Erro no servidor: " + e.message, 6000); };
+  on(r.child("info"), "value", async s => {
+    const v = s.val();
+    const o = v ? await decifra(c.key, v.c, c.id + "|info") : null;
+    c.nomeGrupo = o && o.nome ? String(o.nome).slice(0, 40) : "";
+    renderChats();
+    if (atual === c.id) $("#cvNome").textContent = nomeChat(c);
+  });
+  on(r.child("chamada/membros"), "value", s => { c.membros = s.val() || {}; campainha(c); });
+  on(r.child("chamada/id"), "value", async s => {
+    const v = s.val(), o = v ? await decifra(c.key, v.c, c.id + "|ci") : null;
+    c.chId = o && typeof v.t === "number" ? { id: String(o.id), n: String(o.n || "?").slice(0, 30), t: v.t } : null;
+    campainha(c);
+  });
+}
+const lido = c => store.get("lido-" + c.id) || "";
+function marcarLido(c){
+  if (c.ultima && c.ultima.k > lido(c)) store.set("lido-" + c.id, c.ultima.k);
+  renderChats();
+}
+const naoLida = c => !!(c.ultima && !c.ultima.sis && c.ultima.d && !meu(c.ultima) && c.ultima.k > lido(c));
+
+const fmtHora = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const fmtCurto = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" });
+function horaCurta(ts){
+  const d = new Date(ts), h = new Date();
+  return d.toDateString() === h.toDateString() ? fmtHora.format(d) : fmtCurto.format(d);
+}
+
+let renderChatsT = 0;
+function renderChats(){ if (!renderChatsT) renderChatsT = setTimeout(() => { renderChatsT = 0; desenhaChats(); }, 30); }
+function desenhaChats(){
+  const L = $("#chatsLista"); if (!L) return;
+  const arr = [...chats.values()].sort((a, b) => (b.ultima?.t || b.t || 0) - (a.ultima?.t || a.t || 0));
+  const f = document.createDocumentFragment();
+  if (!arr.length){
+    const v = document.createElement("p"); v.className = "vazio";
+    v.textContent = "Nenhuma conversa ainda. Adicione alguém em Amigos.";
+    f.append(v);
+  }
+  let nl = 0;
+  for (const c of arr){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "item"; b.setAttribute("role", "listitem");
+    const nome = nomeChat(c), novo = naoLida(c);
+    if (novo){ b.classList.add("nl"); nl++; }
+    const av = document.createElement("span"); av.className = "av"; av.setAttribute("aria-hidden", "true");
+    av.textContent = (nome.replace(/^@/, "")[0] || "?");
+    const meio = document.createElement("span"); meio.className = "meio";
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = nome;
+    const pv = document.createElement("span"); pv.className = "pv";
+    const u = c.ultima;
+    const emChamada = Object.keys(c.membros || {}).some(k => k !== sessao);
+    if (emChamada) pv.textContent = "Chamada acontecendo";
+    else if (u && !(u.e && u.e <= now())) pv.textContent = (u.sis ? "" : meu(u) ? "Você: " : c.tipo === "grupo" && u.n ? u.n + ": " : "") + (u.x || "Mensagem");
+    else pv.textContent = c.tipo === "dm" ? "@" + c.amigo : "Sem mensagens";
+    meio.append(nm, pv);
+    const hr = document.createElement("span"); hr.className = "hr";
+    hr.textContent = u ? horaCurta(u.t) : "";
+    b.append(av, meio, hr);
+    if (novo) b.setAttribute("aria-label", nome + ", mensagem nova");
+    b.onclick = () => abrirChat(c.id);
+    f.append(b);
+  }
+  L.replaceChildren(f);
+  document.title = nl ? "(" + nl + ") Z Chat" : "Z Chat";
+}
+
+/* ================= pedidos de amizade ================= */
+// pedidos/<@destino>/<id> = { de: @origem, c: cifrado com a chave ECDH dos dois }
+// O banco só aceita "de" se quem escreveu é mesmo dono desse @.
+async function pubDe(h){ return (await db.ref("perfil/" + h + "/pub").once("value")).val(); }
+async function baseCom(h, pub){
+  const p = await crypto.subtle.importKey("raw", unb64u(pub), ECDH, false, []);
+  const bits = await crypto.subtle.deriveBits({ name: "ECDH", public: p }, conta.priv, 256);
+  return { base: await crypto.subtle.importKey("raw", bits, "HKDF", false, ["deriveBits", "deriveKey"]), par: [conta.h, h].sort().join("|") };
+}
+async function chavePedido(h, pub){
+  const { base, par } = await baseCom(h, pub);
+  return crypto.subtle.deriveKey(hkp("zchat/pedido/v1|" + par), base, AES, false, ["encrypt", "decrypt"]);
+}
+// a conversa a dois sai das chaves dos dois: os dois chegam no mesmo segredo sem trocar nada
+async function segredoDM(h, pub){
+  const { base, par } = await baseCom(h, pub);
+  return b64u(await crypto.subtle.deriveBits(hkp("zchat/dm/v1|" + par), base, 256));
+}
+async function enviarPedido(h, tipo, extra = {}){
+  const pub = await pubDe(h);
+  if (!pub) throw new Error("Não existe ninguém com o @" + h + ".");
+  const k = await chavePedido(h, pub);
+  await db.ref("pedidos/" + h).push({
+    de: conta.h,
+    c: await cifra(k, Object.assign({ tipo, nome: conta.nome }, extra), "pedido|" + conta.h + "|" + h),
+    t: TS(),
+  });
+  return pub;
+}
+async function criarDM(h, pub){
+  const s = await segredoDM(h, pub);
+  return salvarChat({ s, tipo: "dm", amigo: h });
+}
+async function onPedido(snap){
+  const v = snap.val();
+  const fora = () => snap.ref.remove().catch(() => {});
+  if (!v || typeof v.de !== "string" || !validaArroba(v.de)) return fora();
+  const pub = await pubDe(v.de);
+  if (!pub) return fora();
+  const o = await decifra(await chavePedido(v.de, pub), v.c, "pedido|" + v.de + "|" + conta.h);
+  if (!o) return fora();
+  const nome = String(o.nome || "").slice(0, 30);
+  const am = amigos.get(v.de);
+  if (o.tipo === "amizade"){
+    if (am && (am.estado === "ok" || am.estado === "enviado")){
+      // já era amigo, ou os dois pediram ao mesmo tempo: aceita direto
+      await aceitar({ k: snap.key, de: v.de, nome, pub });
+      return;
+    }
+    pedidos.set(snap.key, { k: snap.key, de: v.de, nome, pub });
+    renderPedidos();
+    if (document.hidden) notificar("Pedido de amizade", (nome || "@" + v.de) + " (@" + v.de + ") quer falar com você", "zchat-pedido");
+  } else if (o.tipo === "aceito"){
+    await salvarAmigo(v.de, nome, "ok");
+    await criarDM(v.de, pub);
+    toast("@" + v.de + " aceitou seu pedido.");
+    fora();
+  } else if (o.tipo === "grupo" && typeof o.s === "string" && parseLink(o.s)){
+    if (am && am.estado === "ok"){
+      await salvarChat({ s: o.s, tipo: "grupo" });
+      toast((nome || "@" + v.de) + " te colocou no grupo " + (o.g || "") + ".");
+    }
+    fora();
+  } else fora();
+}
+async function aceitar(p){
+  await salvarAmigo(p.de, p.nome, "ok");
+  await criarDM(p.de, p.pub);
+  await enviarPedido(p.de, "aceito");
+  pedidos.delete(p.k);
+  await db.ref("pedidos/" + conta.h + "/" + p.k).remove();
+  renderPedidos();
+}
+async function recusar(p){
+  pedidos.delete(p.k);
+  await db.ref("pedidos/" + conta.h + "/" + p.k).remove();
+  renderPedidos();
+}
+function renderPedidos(){
+  const box = $("#pedidos"), f = document.createDocumentFragment();
+  for (const p of pedidos.values()){
+    const d = document.createElement("div"); d.className = "pedido";
+    const t = document.createElement("span");
+    t.textContent = (p.nome ? p.nome + " (@" + p.de + ")" : "@" + p.de) + " quer ser seu amigo";
+    const a = document.createElement("button"); a.className = "txtbt forte"; a.textContent = "Aceitar";
+    a.onclick = () => aceitar(p).then(() => toast("Agora vocês são amigos.")).catch(e => toast(e.message));
+    const r = document.createElement("button"); r.className = "txtbt"; r.textContent = "Recusar";
+    r.onclick = () => recusar(p);
+    d.append(t, a, r); f.append(d);
+  }
+  box.replaceChildren(f);
+}
+
+/* ================= tela de amigos ================= */
+$("#abrirAmigos").onclick = () => { renderAmigos(); tela("amigos"); history.pushState({ t: "amigos" }, ""); };
+$("#amVoltar").onclick = () => history.back();
+$("#amArroba").addEventListener("input", e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ""); });
+$("#amArroba").addEventListener("keydown", e => { if (e.key === "Enter") $("#amEnviar").click(); });
+$("#amEnviar").onclick = async () => {
+  const h = limpaArroba($("#amArroba").value);
+  if (!validaArroba(h)){ toast("Digite o @ certinho."); return; }
+  if (h === conta.h){ toast("Esse é você."); return; }
+  const am = amigos.get(h);
+  if (am?.estado === "ok"){
+    const c = [...chats.values()].find(x => x.tipo === "dm" && x.amigo === h);
+    if (c) abrirChat(c.id); else toast("Vocês já são amigos.");
+    return;
+  }
+  try {
+    await enviarPedido(h, "amizade");
+    await salvarAmigo(h, "", "enviado");
+    $("#amArroba").value = "";
+    toast("Pedido enviado pra @" + h + ".");
+  } catch (e){ toast(e.message, 5000); }
+};
+$("#amEntrarLink").onclick = async () => {
+  const s = parseLink($("#amLink").value);
+  if (!s){ toast("Esse link não parece certo."); return; }
+  const id = await salvarChat({ s, tipo: "grupo" });
+  $("#amLink").value = "";
+  await esperaChat(id); abrirChat(id);
+};
+function renderAmigos(){
+  const L = $("#amLista"), f = document.createDocumentFragment();
+  const arr = [...amigos.values()].sort((a, b) => (a.nome || a.h).localeCompare(b.nome || b.h));
+  const ok = arr.filter(a => a.estado === "ok"), env = arr.filter(a => a.estado === "enviado");
+  if (ok.length){
+    const h = document.createElement("div"); h.className = "secao"; h.textContent = "Amigos"; f.append(h);
+    for (const a of ok){
+      const b = document.createElement("button"); b.type = "button"; b.className = "item";
+      const av = document.createElement("span"); av.className = "av"; av.setAttribute("aria-hidden", "true"); av.textContent = (a.nome || a.h)[0];
+      const meio = document.createElement("span"); meio.className = "meio";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = a.nome || "@" + a.h;
+      const pv = document.createElement("span"); pv.className = "pv"; pv.textContent = "@" + a.h;
+      meio.append(nm, pv); b.append(av, meio);
+      b.onclick = () => {
+        const c = [...chats.values()].find(x => x.tipo === "dm" && x.amigo === a.h);
+        if (c) abrirChat(c.id);
+      };
+      f.append(b);
+    }
+  }
+  if (env.length){
+    const h = document.createElement("div"); h.className = "secao"; h.textContent = "Esperando aceitar"; f.append(h);
+    for (const a of env){
+      const d = document.createElement("div"); d.className = "item parado";
+      const meio = document.createElement("span"); meio.className = "meio";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = "@" + a.h;
+      meio.append(nm);
+      const x = document.createElement("button"); x.className = "txtbt"; x.textContent = "Cancelar";
+      x.onclick = async () => { await cofreRef.child("amigos/" + a.h).remove(); };
+      d.append(meio, x); f.append(d);
+    }
+  }
+  if (!ok.length && !env.length){
+    const p = document.createElement("p"); p.className = "vazio";
+    p.textContent = "Ninguém ainda. Peça o @ de alguém e adicione aqui em cima. O seu é @" + conta.h + ".";
+    f.append(p);
+  }
+  L.replaceChildren(f);
+}
+function esperaChat(id){
+  return new Promise(r => {
+    if (chats.has(id)) return r();
+    const t0 = Date.now(), i = setInterval(() => { if (chats.has(id) || Date.now() - t0 > 5000){ clearInterval(i); r(); } }, 50);
+  });
+}
+
+/* ---------- escolher amigos: novo grupo ou adicionar ---------- */
+const dEsc = $("#escolher");
+let escModo = "novo";
+function abrirEscolher(modo){
+  escModo = modo;
+  const ok = [...amigos.values()].filter(a => a.estado === "ok").sort((a, b) => (a.nome || a.h).localeCompare(b.nome || b.h));
+  if (!ok.length){ toast("Adicione amigos primeiro."); return; }
+  $("#esTit").textContent = modo === "novo" ? "Novo grupo" : "Adicionar ao grupo";
+  $("#esNomeBloco").hidden = modo !== "novo";
+  $("#esOk").textContent = modo === "novo" ? "Criar grupo" : "Adicionar";
+  $("#esNome").value = "";
+  const L = $("#esLista"), f = document.createDocumentFragment();
+  for (const a of ok){
+    const l = document.createElement("label"); l.className = "check";
+    const i = document.createElement("input"); i.type = "checkbox"; i.value = a.h;
+    l.append(i, document.createTextNode((a.nome || "@" + a.h) + "  "));
+    const s = document.createElement("span"); s.className = "mut"; s.textContent = "@" + a.h; l.append(s);
+    f.append(l);
+  }
+  L.replaceChildren(f);
+  dEsc.showModal();
+}
+$("#amGrupo").onclick = () => abrirEscolher("novo");
+$("#esOk").onclick = async () => {
+  const quem = [...$("#esLista").querySelectorAll("input:checked")].map(i => i.value);
+  if (!quem.length){ toast("Escolha pelo menos um amigo."); return; }
+  const bt = $("#esOk"); bt.disabled = true;
+  try {
+    if (escModo === "novo"){
+      const nome = $("#esNome").value.trim().slice(0, 40) || "Grupo";
+      const s = b64u(rand(32)), sl = await derivaSala(s);
+      await db.ref("salas/" + sl.id + "/info").set({ c: await cifra(sl.key, { nome }, sl.id + "|info") });
+      await db.ref("salas/" + sl.id + "/m").push({ c: await cifra(sl.key, { n: conta.nome, d: conta.h, x: conta.nome + " criou o grupo.", s: 1 }, sl.id + "|m"), t: TS() });
+      await salvarChat({ s, tipo: "grupo" });
+      for (const h of quem) await enviarPedido(h, "grupo", { s, g: nome }).catch(() => {});
+      dEsc.close();
+      await esperaChat(sl.id); abrirChat(sl.id);
+    } else {
+      const c = chats.get(atual); if (!c) return;
+      const nomes = [];
+      for (const h of quem){ await enviarPedido(h, "grupo", { s: c.s, g: nomeChat(c) }).catch(() => {}); nomes.push("@" + h); }
+      await mRef.push({ c: await seal({ n: conta.nome, d: conta.h, x: conta.nome + " adicionou " + nomes.join(", ") + ".", s: 1 }, "m"), t: TS() });
+      dEsc.close(); dOp.close();
+    }
+  } catch (e){ toast(e.message, 5000); }
+  bt.disabled = false;
+};
+
+/* ================= abrir uma conversa ================= */
+const msgs = new Map(), pend = new Set();
+let oldestKey = null, hasMore = false, live = false, forceBottom = true;
+let ouvindo = [];
+function ouvir(q, ev, cb){ q.on(ev, cb, e => { console.error(e); toast("Erro no servidor: " + e.message, 6000); }); ouvindo.push([q, ev, cb]); }
+
+function abrirChat(id){
+  const c = chats.get(id); if (!c) return;
+  if (atual) fecharChat(true);
+  atual = id; sala = { id: c.id, key: c.key };
+  roomRef = db.ref("salas/" + c.id); mRef = roomRef.child("m");
+  msgs.clear(); pend.clear(); oldestKey = null; hasMore = false; live = false; forceBottom = true;
+  ttl = 0; temCfg = false; onlineNomes = [];
+  $("#cvNome").textContent = nomeChat(c);
+  $("#lista").replaceChildren(); mostraStatus();
+  tela("conversa");
+  if (!history.state || history.state.chat !== id) history.pushState({ chat: id }, "");
 
   const q = mRef.orderByKey().limitToLast(PAGE);
-  q.on("child_added", s => addMsg(s.key, s.val(), live), falhou);
+  ouvir(q, "child_added", s => addMsg(s.key, s.val(), live));
   q.once("value", s => {
     hasMore = s.numChildren() >= PAGE;
-    // espera as decifragens da primeira leva
-    setTimeout(() => { live = true; forceBottom = true; agenda(); }, 0);
-  }, falhou);
-  roomRef.child("on").on("value", presenca, falhou);
+    setTimeout(() => { if (atual !== id) return; live = true; forceBottom = true; agenda(); }, 0);
+  });
+  ouvir(roomRef.child("on"), "value", presenca);
+  ouvir(roomRef.child("cfg"), "value", onCfg);
   iniciarChamadas();
-  roomRef.child("cfg").on("value", onCfg, falhou);
+  anunciar();
+  marcarLido(c);
   agenda();
-  setTimeout(() => $("#texto").focus({ preventScroll: true }), 100);
+  if (!tocaTela) setTimeout(() => $("#texto").focus({ preventScroll: true }), 100);
 }
+function fecharChat(trocando){
+  if (!atual) return;
+  ouvindo.forEach(([q, ev, cb]) => q.off(ev, cb)); ouvindo = [];
+  clearInterval(limpezaT); clearTimeout(vencT);
+  const me = roomRef.child("on/" + sessao);
+  me.onDisconnect().cancel(); me.remove().catch(() => {});
+  const c = chats.get(atual); if (c) marcarLido(c);
+  atual = null; sala = null; roomRef = null; mRef = null; chRef = null; membros = {};
+  $("#barraCh").hidden = true;
+  if (!trocando) tela("inicio");
+}
+$("#cvVoltar").onclick = () => history.back();
+window.addEventListener("popstate", () => {
+  if (call.estado === "chamando" || call.estado === "ativa"){ history.pushState({ chat: atual }, ""); return; }
+  for (const d of document.querySelectorAll("dialog[open]")) d.close();
+  if (atual) fecharChat(false);
+  else if (!$("#amigos").hidden) tela("inicio");
+});
 
 async function addMsg(k, v, isLive){
-  if (!v || typeof v.c !== "string") return;
-  const o = await unseal(v.c, "m");
+  if (!v || typeof v.c !== "string" || !sala) return;
+  const s = sala;
+  const o = await unseal(v.c, "m", s);
+  if (s !== sala) return;
   const t = typeof v.t === "number" ? v.t : now();
   const m = (o && typeof o.x === "string")
     ? { k, d: String(o.d || ""), n: String(o.n || "?").slice(0, 30), x: o.x.slice(0, MAX_TXT), t,
@@ -458,9 +1113,9 @@ async function addMsg(k, v, isLive){
   msgs.set(k, m);
   if (!oldestKey || k < oldestKey) oldestKey = k;
   agenda();
-  if (isLive && !m.ruim && !meu(m) && !vencida(m)) avisarMsg(m);
 }
 const vencida = m => m.e > 0 && m.e <= now();
+const meu = m => !!m && (m.d === conta?.h || (!!autorAntigo && m.d === autorAntigo));
 
 /* ================= mensagens temporárias ================= */
 // O tempo escolhido fica em salas/<id>/cfg, cifrado. Cada mensagem nova leva
@@ -477,8 +1132,7 @@ async function onCfg(s){
   const v = s.val();
   temCfg = !!v;
   const o = v ? await unseal(v.c, "cfg") : null;
-  const novo = o && typeof o.ttl === "number" && o.ttl >= 0 && o.ttl <= TTL_MAX ? o.ttl : 0;
-  ttl = novo;
+  ttl = o && typeof o.ttl === "number" && o.ttl >= 0 && o.ttl <= TTL_MAX ? o.ttl : 0;
   mostraStatus(); textoTemp();
   if (temCfg){ limpar(); clearInterval(limpezaT); limpezaT = setInterval(limpar, 5 * 6e4); }
 }
@@ -492,13 +1146,12 @@ async function limpar(){
 }
 async function mudaTtl(ms){
   if (ms === ttl) return;
-  await roomRef.child("cfg").set({ c: await seal({ ttl: ms }, "cfg"), t: firebase.database.ServerValue.TIMESTAMP });
+  await roomRef.child("cfg").set({ c: await seal({ ttl: ms }, "cfg"), t: TS() });
   const txt = ms
-    ? myName + " ativou as mensagens temporárias: as novas somem depois de " + fmtDur(ms) + "."
-    : myName + " desativou as mensagens temporárias.";
-  await mRef.push({ c: await seal({ n: myName, d: autor, x: txt, s: 1 }, "m"), t: firebase.database.ServerValue.TIMESTAMP });
+    ? conta.nome + " ativou as mensagens temporárias: as novas somem depois de " + fmtDur(ms) + "."
+    : conta.nome + " desativou as mensagens temporárias.";
+  await mRef.push({ c: await seal({ n: conta.nome, d: conta.h, x: txt, s: 1 }, "m"), t: TS() });
 }
-const meu = m => m.d === autor;
 
 $("#lista").addEventListener("click", async e => {
   if (e.target.id !== "maisAntigas") return;
@@ -513,7 +1166,6 @@ let raf = 0;
 // setTimeout em vez de requestAnimationFrame: rAF para em aba de fundo
 function agenda(){ if (!raf) raf = setTimeout(() => { raf = 0; render(); }, 16); }
 
-const fmtHora = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" });
 const fmtDia = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 const fmtDiaAno = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 function rotuloDia(ts){
@@ -536,17 +1188,16 @@ function preencheTexto(el, txt){
 }
 
 function render(){
+  if (!atual) return;
   const L = $("#lista");
   const noFim = forceBottom || L.scrollHeight - L.scrollTop - L.clientHeight < 90;
   const doFim = L.scrollHeight - L.scrollTop;
   const arr = [...msgs.values()].filter(m => !vencida(m)).sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
   const outros = new Set(arr.filter(m => !m.ruim && !m.sis && !meu(m)).map(m => m.d));
-  // re-desenha quando a próxima mensagem vencer
   clearTimeout(vencT);
   const prox = Math.min(...arr.filter(m => m.e > 0).map(m => m.e));
-  if (isFinite(prox)) vencT = setTimeout(() => { agenda(); limpar(); },Math.min(Math.max(prox - now() + 50, 50), 2 ** 31 - 1));
+  if (isFinite(prox)) vencT = setTimeout(() => { agenda(); limpar(); }, Math.min(Math.max(prox - now() + 50, 50), 2 ** 31 - 1));
   const f = document.createDocumentFragment();
-
   if (hasMore){
     const b = document.createElement("button"); b.id = "maisAntigas"; b.type = "button";
     b.textContent = "Ver mensagens anteriores"; f.append(b);
@@ -601,8 +1252,9 @@ async function enviar(){
   pend.add(ref.key); forceBottom = true;
   try {
     const e = ttl ? Math.round(now() + ttl) : 0;
-    const c = await seal(e ? { n: myName, d: autor, x: txt, e } : { n: myName, d: autor, x: txt }, "m");
-    await ref.set(e ? { c, t: firebase.database.ServerValue.TIMESTAMP, e } : { c, t: firebase.database.ServerValue.TIMESTAMP });
+    const base = { n: conta.nome, d: conta.h, x: txt };
+    const c = await seal(e ? Object.assign(base, { e }) : base, "m");
+    await ref.set(e ? { c, t: TS(), e } : { c, t: TS() });
   } catch (e){
     msgs.delete(ref.key); ta.value = txt; cresce();
     toast("Não enviou: " + e.message, 5000);
@@ -613,36 +1265,35 @@ async function enviar(){
 /* ================= presença ================= */
 let onlineNomes = [];
 async function anunciar(){
-  if (!roomRef) return;
+  if (!roomRef || !conta) return;
   const me = roomRef.child("on/" + sessao);
   try {
     await me.onDisconnect().remove();
-    await me.set({ c: await seal({ n: myName, d: autor }, "p"), t: firebase.database.ServerValue.TIMESTAMP });
+    await me.set({ c: await seal({ n: conta.nome, d: conta.h }, "p"), t: TS() });
   } catch (e){ console.error(e); }
 }
 async function presenca(s){
-  const v = s.val() || {}, nomes = new Set();
+  const v = s.val() || {}, nomes = new Set(), sl = sala;
   await Promise.all(Object.entries(v).map(async ([id, x]) => {
     if (id === sessao || !x) return;
-    const o = await unseal(x.c, "p");
-    if (o && o.d !== autor) nomes.add(String(o.n || "?").slice(0, 30));
+    const o = await unseal(x.c, "p", sl);
+    if (o && o.d !== conta.h) nomes.add(String(o.n || "?").slice(0, 30));
   }));
+  if (sl !== sala) return;
   onlineNomes = [...nomes];
   mostraStatus();
 }
 function mostraStatus(){
   const s = $("#status");
   const temp = ttl ? " · somem em " + fmtDur(ttl) : "";
+  const c = chats.get(atual);
   if (!conectado){ s.textContent = "sem conexão… tentando de novo"; return; }
-  if (!onlineNomes.length){ s.textContent = "ninguém mais online agora" + temp; return; }
+  if (!onlineNomes.length){ s.textContent = (c?.tipo === "dm" ? "@" + c.amigo : "ninguém mais online agora") + temp; return; }
   s.innerHTML = '<span class="ponto" aria-hidden="true"></span>';
-  s.append(onlineNomes.join(", ") + " online" + temp);
+  s.append((c?.tipo === "dm" ? "online" : onlineNomes.join(", ") + " online") + temp);
 }
 
 /* ================= notificações ================= */
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden){ unread = 0; document.title = "Z Chat"; }
-});
 async function notificar(titulo, corpo, tag){
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   try {
@@ -651,11 +1302,16 @@ async function notificar(titulo, corpo, tag){
     if (reg) await reg.showNotification(titulo, op); else new Notification(titulo, op);
   } catch {}
 }
-function avisarMsg(m){
-  if (!document.hidden) return;
-  unread++; document.title = "(" + unread + ") Z Chat";
-  notificar(m.n, m.x.length > 140 ? m.x.slice(0, 140) + "…" : m.x, "papo-msg");
+function avisarMsg(c){
+  const u = c.ultima;
+  const titulo = c.tipo === "grupo" ? nomeChat(c) : (u.n || nomeChat(c));
+  const corpo = (c.tipo === "grupo" ? u.n + ": " : "") + (u.x.length > 140 ? u.x.slice(0, 140) + "…" : u.x);
+  if (document.hidden) notificar(titulo, corpo, "zchat-" + c.id);
+  else if (atual !== c.id){ tom([880], .12, .05); }
 }
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && atual){ const c = chats.get(atual); if (c) marcarLido(c); }
+});
 function textoNotif(){
   const b = $("#ativarNotif"), p = $("#notifTxt");
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -682,7 +1338,7 @@ function passosInstalar(){
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const edge = /Edg\//.test(ua), chrome = /Chrome\//.test(ua) && !edge;
-  if (ios) return "No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>. Na primeira vez que abrir pelo ícone, cole o link da conversa de novo.";
+  if (ios) return "No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>. Na primeira vez que abrir pelo ícone, entre com suas 12 palavras.";
   if (/Android/.test(ua)) return "No Chrome, toque no menu <b>⋮</b> e depois em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).";
   if (/Macintosh/.test(ua) && !chrome && !edge && /Safari\//.test(ua)) return "No Safari, vá em <b>Arquivo → Adicionar ao Dock</b>.";
   if (edge) return "No Edge, clique no menu <b>…</b> → <b>Apps</b> → <b>Instalar este site como um app</b>.";
@@ -705,13 +1361,96 @@ document.querySelectorAll(".instBt").forEach(b => b.onclick = async () => {
 });
 mostraInstalar();
 
-/* ================= ajustes: temporárias ================= */
+/* ================= diálogos ================= */
+document.querySelectorAll("dialog").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.querySelector("[data-fechar]")?.addEventListener("click", () => d.close());
+});
+
+// ajustes gerais
+const dAj = $("#ajustes");
+$("#abrirAjustes").onclick = () => {
+  $("#ajArroba").textContent = "Seu @ é @" + conta.h + ". É por ele que os amigos te acham.";
+  $("#ajNome").value = conta.nome;
+  textoNotif(); mostraInstalar();
+  dAj.showModal();
+};
+$("#ajSalvarNome").onclick = async () => {
+  const n = $("#ajNome").value.trim().slice(0, 30);
+  if (!n) return;
+  conta.nome = n;
+  try { await salvarPerfil(); toast("Nome salvo."); } catch (e){ toast(e.message); }
+};
+$("#ajPalavras").onclick = () => { dAj.close(); mostrarPalavras(false); };
+$("#ajSair").onclick = () => {
+  if (!confirm("Sair deste aparelho? Pra entrar de novo vai precisar das suas 12 palavras.")) return;
+  db.ref("dono/" + conta.h + "/uids/" + uid).remove().catch(() => {}).finally(() => {
+    store.del("semente");
+    auth.signOut().finally(() => location.replace(location.pathname + location.search));
+  });
+};
+
+// opções da conversa
+const dOp = $("#opcoes");
+$("#abrirOpcoes").onclick = () => {
+  const c = chats.get(atual); if (!c) return;
+  const grupo = c.tipo === "grupo";
+  $("#opTit").textContent = nomeChat(c);
+  $("#opNomeTit").textContent = grupo ? "Nome do grupo" : "Apelido";
+  $("#opNomeTxt").textContent = grupo ? "Muda pra todo mundo do grupo." : "Só você vê. Deixe vazio pra usar o nome que @" + c.amigo + " escolheu.";
+  $("#opNome").value = grupo ? (c.apelido || c.nomeGrupo) : c.apelido;
+  $("#opGrupo").hidden = !grupo;
+  $("#opSair").textContent = grupo ? "Sair do grupo" : "Desfazer amizade";
+  const nomes = new Set([...msgs.values()].filter(m => !m.sis && !m.ruim && m.d && !meu(m)).map(m => m.n));
+  $("#opMembros").textContent = nomes.size ? "Já falaram aqui: " + [...nomes].join(", ") + "." : "Ninguém mais falou aqui ainda.";
+  textoTemp();
+  dOp.showModal();
+};
+$("#opSalvarNome").onclick = async () => {
+  const c = chats.get(atual); if (!c) return;
+  const n = $("#opNome").value.trim().slice(0, 40);
+  try {
+    if (c.tipo === "grupo"){
+      if (!n){ toast("Coloque um nome."); return; }
+      if (c.apelido) await salvarChat({ s: c.s, tipo: c.tipo, apelido: "" });
+      if (n !== c.nomeGrupo){
+        await roomRef.child("info").set({ c: await seal({ nome: n }, "info") });
+        await mRef.push({ c: await seal({ n: conta.nome, d: conta.h, x: conta.nome + " mudou o nome do grupo pra \"" + n + "\".", s: 1 }, "m"), t: TS() });
+      }
+    } else {
+      await salvarChat({ s: c.s, tipo: c.tipo, amigo: c.amigo, apelido: n });
+    }
+    toast("Salvo.");
+    dOp.close();
+  } catch (e){ toast(e.message); }
+};
+$("#opAdicionar").onclick = () => abrirEscolher("add");
+$("#opLink").onclick = async () => {
+  const c = chats.get(atual); if (!c) return;
+  try { await navigator.clipboard.writeText(linkFor(c.s)); toast("Link copiado."); }
+  catch { prompt("Copie o link:", linkFor(c.s)); }
+};
+$("#opSair").onclick = async () => {
+  const c = chats.get(atual); if (!c) return;
+  const grupo = c.tipo === "grupo";
+  if (!confirm(grupo ? "Sair do grupo " + nomeChat(c) + "?" : "Desfazer a amizade com @" + c.amigo + "? A conversa some da sua lista.")) return;
+  try {
+    if (grupo) await mRef.push({ c: await seal({ n: conta.nome, d: conta.h, x: conta.nome + " saiu do grupo.", s: 1 }, "m"), t: TS() });
+    else await cofreRef.child("amigos/" + c.amigo).remove();
+    dOp.close();
+    const id = c.id;
+    history.back();
+    await cofreRef.child("chats/" + id).remove();
+  } catch (e){ toast(e.message); }
+};
+
+// temporárias (dentro das opções)
 function textoTemp(){
   $("#tempTxt").textContent = ttl
     ? "Ligado: as mensagens novas somem depois de " + fmtDur(ttl) + "."
     : "Desligado. As mensagens ficam guardadas.";
   const sel = $("#tempSel"), igual = [...sel.options].find(o => o.value === String(ttl));
-  if (!dlg.open){
+  if (!dOp.open){
     sel.value = igual ? String(ttl) : "outro";
     if (!igual && ttl){
       const u = ttl % 864e5 === 0 ? 864e5 : ttl % 36e5 === 0 ? 36e5 : 6e4;
@@ -732,32 +1471,6 @@ $("#tempAplicar").onclick = async () => {
   if (ms === ttl){ toast("Já está assim."); return; }
   try { await mudaTtl(ms); toast(ms ? "Ativado: " + fmtDur(ms) + "." : "Desativado."); }
   catch (e){ toast("Não salvou: " + e.message); }
-};
-
-/* ================= ajustes ================= */
-const dlg = $("#ajustes");
-function abrirAjustes(){
-  $("#novoNome").value = myName;
-  $("#compartilhar").hidden = !navigator.share;
-  textoNotif(); textoTemp();
-  dlg.showModal();
-}
-$("#abrirAjustes").onclick = abrirAjustes;
-$("#fecharAjustes").onclick = () => dlg.close();
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-$("#copiarLink").onclick = async () => {
-  try { await navigator.clipboard.writeText(linkFor(secret)); toast("Link copiado."); }
-  catch { prompt("Copie o link:", linkFor(secret)); }
-};
-$("#compartilhar").onclick = () => navigator.share({ title: "Z Chat", text: "Entra na nossa conversa no Z Chat:", url: linkFor(secret) }).catch(() => {});
-$("#salvarNome").onclick = () => {
-  const n = $("#novoNome").value.trim().slice(0, 30);
-  if (!n) return;
-  myName = n; store.set("nome", n); anunciar(); toast("Nome salvo.");
-};
-$("#sair").onclick = () => {
-  if (!confirm("Sair desta conversa neste aparelho? Pra voltar vai precisar do link de novo.")) return;
-  store.del("segredo"); location.replace(location.pathname + location.search);
 };
 
 /* ================= som ================= */
@@ -799,7 +1512,7 @@ function pararSom(){ clearInterval(somT); somT = null; navigator.vibrate?.(0); }
 // Quem entra depois liga pra quem já estava; assim dois nunca ligam um pro outro ao mesmo tempo.
 const MAX_CH = 6;
 let call = { estado: "parado" };
-let chRef = null, membros = {}, chId = null, recusada = null, tocouId = null;
+let chRef = null, membros = {}, recusada = null, tocouId = null;
 const peers = new Map(), nomesCh = new Map(), falhou = new Set();
 const local = $("#local"), grade = $("#grade");
 const tileLocal = document.createElement("div");
@@ -813,22 +1526,36 @@ const outrosMembros = () => Object.keys(membros).filter(k => k !== sessao && nom
 const nomeDe = k => nomesCh.get(k) || "Alguém";
 
 function iniciarChamadas(){
-  chRef = roomRef.child("chamada");
-  chRef.child("membros").on("value", s => { membros = s.val() || {}; onMembros(); });
-  chRef.child("id").on("value", async s => {
-    const v = s.val(), o = v ? await unseal(v.c, "ci") : null;
-    chId = o && typeof v.t === "number" ? { id: String(o.id), n: String(o.n || "?").slice(0, 30), t: v.t } : null;
-    onMembros();
-  });
-  chRef.child("sinal/" + sessao).on("child_added", s => { const v = s.val(); s.ref.remove(); if (v) onSinal(v); });
+  chRef = roomRef.child("chamada"); membros = {};
+  ouvir(chRef.child("membros"), "value", s => { membros = s.val() || {}; onMembros(); });
+  ouvir(chRef.child("sinal/" + sessao), "child_added", s => { const v = s.val(); s.ref.remove(); if (v) onSinal(v); });
+}
+// Toca em qualquer conversa (não só na aberta) quando alguém começa uma chamada.
+function campainha(c){
+  const n = Object.keys(c.membros || {}).filter(k => k !== sessao).length, idv = c.chId;
+  renderChats();
+  if (call.estado === "parado" && n && idv && idv.id !== recusada && idv.id !== tocouId && now() - idv.t < 60000){
+    tocouId = idv.id;
+    call = { estado: "tocando", nome: c.tipo === "grupo" ? idv.n + " · " + nomeChat(c) : nomeChat(c) || idv.n, sala: c.id, idCh: idv.id, facing: "user" };
+    telaChamada(); tocar("entrando");
+    if (document.hidden) notificar(call.nome, "está chamando no Z Chat", "zchat-chamada");
+    call.esperaT = setTimeout(() => { if (call.estado === "tocando") sair("Chamada perdida."); }, 45000);
+  } else if (call.estado === "tocando" && call.sala === c.id && !n){
+    sair("Chamada perdida.");
+  }
 }
 
-async function onMembros(){
+async function decifraMembros(){
   await Promise.all(Object.entries(membros).map(async ([k, v]) => {
     if (nomesCh.has(k) || !v || typeof v.c !== "string") return;
     const o = await unseal(v.c, "cm");
     if (o) nomesCh.set(k, String(o.n || "?").slice(0, 30));
   }));
+}
+async function onMembros(){
+  const sl = sala;
+  await decifraMembros();
+  if (sl !== sala) return;
   const outros = outrosMembros();
 
   if (naChamada()){
@@ -839,16 +1566,6 @@ async function onMembros(){
     for (const k of outros) if (!peers.has(k) && !falhou.has(k) && entrouAntes(k)) conectar(k);
     if (call.estado === "ativa" && !outros.length) { sair("Chamada encerrada."); return; }
     atualizaGrade();
-  } else if (call.estado === "parado"){
-    if (outros.length && chId && chId.id !== recusada && chId.id !== tocouId && now() - chId.t < 60000){
-      tocouId = chId.id;
-      call = { estado: "tocando", nome: chId.n, facing: "user" };
-      telaChamada(); tocar("entrando");
-      if (document.hidden) notificar(chId.n, "está chamando no Z Chat", "zchat-chamada");
-      call.esperaT = setTimeout(() => { if (call.estado === "tocando") sair("Chamada perdida."); }, 45000);
-    }
-  } else if (call.estado === "tocando" && !outros.length){
-    sair("Chamada perdida.");
   }
   barraChamada();
 }
@@ -859,14 +1576,19 @@ function entrouAntes(k){
 }
 
 function barraChamada(){
-  const n = outrosMembros().length, b = $("#barraCh");
+  const n = chRef ? outrosMembros().length : 0, b = $("#barraCh");
   b.hidden = !(call.estado === "parado" && n);
   if (!b.hidden) $("#barraTxt").textContent = "Chamada acontecendo · " + n + (n === 1 ? " pessoa" : " pessoas");
 }
 
 async function entrar(){
-  if (naChamada() || !chRef) return;
+  if (naChamada()) return;
+  if (call.estado === "tocando" && call.sala && call.sala !== atual) abrirChat(call.sala);
+  if (!chRef) return;
   if (!conectado){ toast("Sem conexão agora."); return; }
+  // confere quem já está na chamada antes de decidir se começa uma nova
+  membros = (await chRef.child("membros").once("value")).val() || {};
+  await decifraMembros();
   const outros = outrosMembros();
   if (outros.length >= MAX_CH){ toast("A chamada está cheia (" + MAX_CH + " pessoas)."); return; }
   liberaAudio(); pararSom(); clearTimeout(call.esperaT);
@@ -879,14 +1601,14 @@ async function entrar(){
     if (!outros.length){
       const id = b64u(rand(9));
       tocouId = id;
-      await chRef.update({ id: { c: await seal({ id, n: myName }, "ci"), t: Math.round(now()) }, sinal: null });
+      await chRef.update({ id: { c: await seal({ id, n: conta.nome }, "ci"), t: Math.round(now()) }, sinal: null });
       tocar("chamando");
       c.esperaT = setTimeout(() => { if (call === c && !peers.size) sair("Ninguém atendeu."); }, 45000);
     }
     const eu = chRef.child("membros/" + sessao);
     await eu.onDisconnect().remove();
     await chRef.child("sinal/" + sessao).onDisconnect().remove();
-    await eu.set({ c: await seal({ n: myName }, "cm"), t: c.t });
+    await eu.set({ c: await seal({ n: conta.nome }, "cm"), t: c.t });
     telaChamada();
   } catch (e){
     console.error(e);
@@ -993,7 +1715,7 @@ async function sair(msg){
   local.srcObject = null; localTileV.srcObject = null;
   telaChamada();
   if (msg) toast(msg);
-  if (c.estado === "tocando"){ recusada = chId?.id || null; barraChamada(); return; }
+  if (c.estado === "tocando"){ recusada = c.idCh || null; barraChamada(); return; }
   barraChamada();
   if (!chRef) return;
   const eu = chRef.child("membros/" + sessao), caixa = chRef.child("sinal/" + sessao);
@@ -1045,13 +1767,13 @@ function telaChamada(){
   let nome;
   if (tocando) nome = c.nome;
   else if (n >= 2) nome = (n + 1) + " pessoas";
-  else if (n === 1) nome = nomeDe([...peers.keys()][0]);
-  else nome = outrosMembros().map(nomeDe).join(", ") || onlineNomes.join(", ") || "Chamada";
+  else if (n === 1) { const ch = chats.get(call.sala || atual); nome = ch?.tipo === "dm" ? nomeChat(ch) : nomeDe([...peers.keys()][0]); }
+  else nome = (chRef && outrosMembros().map(nomeDe).join(", ")) || nomeChat(chats.get(atual)) || "Chamada";
   $("#chNome").textContent = nome;
   if (tocando) $("#chEstado").textContent = "está chamando";
   else if (c.estado === "chamando"){
-    $("#chEstado").textContent = outrosMembros().length ? "conectando…"
-      : onlineNomes.length ? "chamando…" : "chamando… (ninguém online agora)";
+    $("#chEstado").textContent = chRef && outrosMembros().length ? "conectando…"
+      : "chamando…";
   } else relogio();
 }
 function relogio(){
@@ -1126,25 +1848,66 @@ $("#recusar").onclick = () => sair(null);
 $("#desligar").onclick = () => sair(null);
 window.addEventListener("pagehide", () => { if (call.estado !== "parado") sair(null); });
 
+
+
 /* ================= início ================= */
-(function inicio(){
-  if (!window.crypto?.subtle || !window.firebase){
+async function iniciarApp(){
+  tela("inicio");
+  $("#euArroba").textContent = "@" + conta.h;
+  db.ref("perfil/" + conta.h + "/pub").once("value").then(s => {
+    if (!s.exists() && conta.pub) db.ref("perfil/" + conta.h).set({ pub: conta.pub, t: TS() }).catch(() => {});
+  });
+  cofreRef.child("chats").on("value", onChats);
+  cofreRef.child("amigos").on("value", onAmigos);
+  cofreRef.child("perfil").on("value", async s => {
+    const o = await decifra(cofreKey, s.val(), "perfil");
+    if (o && o.nome){ conta.nome = o.nome; if (atual) anunciar(); }
+  });
+  const pRef = db.ref("pedidos/" + conta.h);
+  pRef.on("child_added", s => onPedido(s).catch(e => console.error(e)));
+  pRef.on("child_removed", s => { pedidos.delete(s.key); renderPedidos(); });
+  renderChats();
+  if (conviteLink){
+    const id = await salvarChat({ s: conviteLink, tipo: "grupo" });
+    conviteLink = null;
+    await esperaChat(id); abrirChat(id);
+  } else history.replaceState({ t: "inicio" }, "");
+}
+
+(async function inicio(){
+  if (!window.crypto?.subtle || !window.firebase?.auth){
     document.body.innerHTML = '<p style="padding:24px">Este navegador não conseguiu carregar o Z Chat. Tente abrir pelo Chrome ou Safari atualizados.</p>';
     return;
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-  const h = parseLink(location.hash);
+  conviteLink = parseLink(location.hash);
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  secret = store.get("segredo");
-  if (h && h !== secret){
-    if (secret && !confirm("Esse link é de outra conversa. Trocar pra ela neste aparelho?")){ abrirOuEntrar(); return; }
-    convite = h; showEntrar(); return;
+
+  app = firebase.initializeApp(FB, "zchat" + PERFIL);
+  db = app.database(); auth = app.auth();
+  try {
+    await auth.signInAnonymously();
+    uid = auth.currentUser.uid;
+  } catch (e){
+    console.error(e);
+    document.body.innerHTML = '<p style="padding:24px">Não deu pra conectar agora. Confira a internet e abra de novo.</p>';
+    return;
   }
-  abrirOuEntrar();
-  function abrirOuEntrar(){
-    if (secret && myName) abrirSala().catch(e => { toast("Erro: " + e.message, 6000); store.del("segredo"); secret = null; showEntrar(); });
-    else { if (secret) convite = secret; showEntrar(); }
+  db.ref(".info/serverTimeOffset").on("value", s => { serverOff = s.val() || 0; });
+  db.ref(".info/connected").on("value", s => {
+    conectado = !!s.val();
+    if (conectado && atual) anunciar();
+    if (atual) mostraStatus();
+  });
+
+  const sem = store.get("semente");
+  if (sem){
+    try {
+      await abrirSemente(unb64u(sem));
+      if (await carregarConta()){ iniciarApp(); return; }
+    } catch (e){ console.error(e); }
   }
+  mostraEntrar("vNovo");
 })();
 </script>
 </body>

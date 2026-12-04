@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "salas": {
+      "$sala": {
+        ".read": "auth != null && $sala.length == 40",
+        ".write": "auth != null && $sala.length == 40"
+      }
+    },
+    "perfil": {
+      "$h": {
+        ".read": "auth != null",
+        ".write": "auth != null && newData.parent().parent().child('dono/' + $h + '/uids/' + auth.uid).exists()",
+        ".validate": "$h.matches(/^[a-z0-9_.]{3,20}$/) && newData.hasChildren(['pub'])"
+      }
+    },
+    "dono": {
+      "$h": {
+        "s": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "$h.matches(/^[a-z0-9_.]{3,20}$/) && newData.isString() && newData.val().length == 43"
+        },
+        "uids": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.val() == newData.parent().parent().child('s').val()"
+          }
+        }
+      }
+    },
+    "pedidos": {
+      "$h": {
+        ".read": "auth != null && root.child('dono/' + $h + '/uids/' + auth.uid).exists()",
+        "$p": {
+          ".write": "auth != null && ((!newData.exists() && root.child('dono/' + $h + '/uids/' + auth.uid).exists()) || (newData.exists() && !data.exists() && root.child('dono/' + newData.child('de').val() + '/uids/' + auth.uid).exists()))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['de', 'c']) && newData.child('c').isString() && newData.child('c').val().length < 8000)"
+        }
+      }
+    },
+    "cofre": {
+      "$id": {
+        ".read": "auth != null && $id.length == 40",
+        ".write": "auth != null && $id.length == 40"
+      }
+    }
+  }
+}
